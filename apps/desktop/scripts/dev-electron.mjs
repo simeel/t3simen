@@ -84,6 +84,7 @@ if (devProtocolClient) {
 let shuttingDown = false;
 let restartTimer = null;
 let currentApp = null;
+let appStartedAt = 0;
 let restartQueue = Promise.resolve();
 const expectedExits = new WeakSet();
 const watchers = [];
@@ -123,6 +124,7 @@ function startApp() {
     ? electronArgs
     : [...electronArgs, `--t3code-dev-root=${desktopDir}`, "dist-electron/main.cjs"];
   const electronCommand = resolveElectronLaunchCommand(launchArgs);
+  appStartedAt = Date.now();
   const app = NodeChildProcess.spawn(electronCommand.electronPath, electronCommand.args, {
     cwd: desktopDir,
     env: childEnv,
@@ -214,13 +216,27 @@ function scheduleRestart() {
   }, restartDebounceMs);
 }
 
+// On Windows, fs.watch also reports NTFS last-access updates, so only count real writes.
+function isWrittenSinceAppStart(path) {
+  try {
+    const stats = NodeFS.statSync(path);
+    return Math.max(stats.mtimeMs, stats.ctimeMs) >= appStartedAt;
+  } catch {
+    return true;
+  }
+}
+
 function startWatchers() {
   for (const { directory, files } of watchedDirectories) {
     const watcher = NodeFS.watch(
       NodePath.join(desktopDir, directory),
       { persistent: true },
       (_eventType, filename) => {
-        if (typeof filename !== "string" || !files.has(filename)) {
+        if (
+          typeof filename !== "string" ||
+          !files.has(filename) ||
+          !isWrittenSinceAppStart(NodePath.join(desktopDir, directory, filename))
+        ) {
           return;
         }
 

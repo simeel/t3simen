@@ -94,6 +94,50 @@ function makeFakeClock() {
   };
 }
 
+it("dev supervisor restarts Electron for written or removed bundles, not for reads", async () => {
+  const clock = makeFakeClock();
+  const listeners = [];
+  let writtenAt = 1_000;
+  let removed = false;
+  let spawned = 0;
+  await runDevElectronStartup({
+    ...clock,
+    Date: { now: () => 2_000 },
+    NodeFS: {
+      watch: (_directory, _options, listener) => {
+        listeners.push(listener);
+        return { close: () => undefined };
+      },
+      statSync: () => {
+        if (removed) throw new Error("ENOENT");
+        return { mtimeMs: writtenAt, ctimeMs: writtenAt };
+      },
+    },
+    spawn: () => {
+      spawned += 1;
+      const app = new NodeEvents.EventEmitter();
+      app.kill = (signal) => app.emit("exit", null, signal);
+      return app;
+    },
+  });
+  const notify = async () => {
+    listeners[0]("change", "main.cjs");
+    await clock.advance(5_000);
+  };
+
+  await notify();
+  assert.equal(spawned, 1, "a read of an unchanged bundle restarted Electron");
+
+  writtenAt = 3_000;
+  await notify();
+  assert.equal(spawned, 2, "a rewritten bundle did not restart Electron");
+
+  writtenAt = 1_000;
+  removed = true;
+  await notify();
+  assert.equal(spawned, 3, "a removed bundle did not restart Electron");
+});
+
 it
   // oxlint-disable-next-line t3code/no-global-process-runtime -- Native pgrep is unavailable on Windows.
   .skipIf(NodeOS.platform() === "win32")
