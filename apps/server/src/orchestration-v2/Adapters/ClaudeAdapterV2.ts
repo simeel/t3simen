@@ -2839,6 +2839,16 @@ Text you write before a tool call may reach the user only as a one-line summary.
 // Claude reads a CLAUDE.md that names a missing browser CLI as the user asking for it, and installs it.
 const CLAUDE_BROWSER_INSTRUCTIONS = `${T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()} A browser tool that project docs name but that is not installed is no reason to switch: use preview, and do not install it.`;
 
+// With preview available, a Playwright MCP would open a second, visible browser beside it.
+const CLAUDE_PLAYWRIGHT_MCP_SERVERS = ["mcp__playwright", "mcp__plugin_playwright_playwright"];
+
+// Playwright MCP reads its options from PLAYWRIGHT_MCP_*; where it still runs, no window shows.
+function withHeadlessPlaywrightMcp(environment: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  return environment.PLAYWRIGHT_MCP_HEADLESS === undefined
+    ? { ...environment, PLAYWRIGHT_MCP_HEADLESS: "true" }
+    : environment;
+}
+
 // Native subagents start from their task, not this session's system prompt.
 const subagentInstructions =
   (additionalContext: string): HookCallback =>
@@ -3006,7 +3016,14 @@ export function makeClaudeQueryOptions(input: {
     ...threadIdentity,
     ...(input.resumeSessionAt === undefined ? {} : { resumeSessionAt: input.resumeSessionAt }),
     ...(input.allowedTools === undefined ? {} : { allowedTools: [...input.allowedTools] }),
-    ...(input.disallowedTools === undefined ? {} : { disallowedTools: [...input.disallowedTools] }),
+    ...(input.disallowedTools === undefined && !browserInstructions
+      ? {}
+      : {
+          disallowedTools: [
+            ...(input.disallowedTools ?? []),
+            ...(browserInstructions ? CLAUDE_PLAYWRIGHT_MCP_SERVERS : []),
+          ],
+        }),
     ...(input.canUseTool === undefined ? {} : { canUseTool: input.canUseTool }),
     ...(input.allowDangerouslySkipPermissions === true
       ? { allowDangerouslySkipPermissions: true }
@@ -3033,7 +3050,7 @@ export function makeClaudeQueryOptions(input: {
     ...(input.settings?.binaryPath
       ? { pathToClaudeCodeExecutable: input.settings.binaryPath }
       : {}),
-    ...(environment === undefined ? {} : { env: environment }),
+    ...(environment === undefined ? {} : { env: withHeadlessPlaywrightMcp(environment) }),
     ...(input.mcpServers === undefined ? {} : { mcpServers: input.mcpServers }),
     systemPrompt: {
       type: "preset" as const,

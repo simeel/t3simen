@@ -26,7 +26,12 @@ import {
   turnItemDetailRevision,
   turnItemNeedsDetailFetch,
 } from "@t3tools/client-runtime/work-log/item-detail";
-import { claudeSkillInvocation } from "@t3tools/shared/toolActivity";
+import {
+  claudeSkillInvocation,
+  isExternalMcpWrite,
+  mcpReplyPreview,
+} from "@t3tools/shared/toolActivity";
+import { McpReplyCard } from "./McpReplyCard";
 import { msg, T, useGT, useMessages, Var, select, part } from "gt-react";
 import { memo, use, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
@@ -46,6 +51,7 @@ import {
   ChevronRightIcon,
   CircleAlertIcon,
   ExternalLinkIcon,
+  PencilIcon,
   XIcon,
   RotateCcwIcon,
 } from "lucide-react";
@@ -598,6 +604,10 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
     payload?.type === "dynamic_tool"
       ? claudeSkillInvocation(payload.toolName, payload.input)
       : undefined;
+  const externalWrite =
+    payload?.type === "dynamic_tool" && isExternalMcpWrite(payload.toolName, payload.input);
+  const reply =
+    payload?.type === "dynamic_tool" ? mcpReplyPreview(payload.toolName, payload.input) : undefined;
   const fileRead = toolGroupAction(workEntry) === "read";
   const plainOutput = fileRead
     ? workEntryReadOutput(workEntry, workspaceRoot)
@@ -746,7 +756,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
             <span
               ref={labelRef}
               className={cn(
-                answerPreview || mcpSignIn ? "min-w-0" : "min-w-0 flex-1",
+                answerPreview || mcpSignIn || externalWrite ? "min-w-0" : "min-w-0 flex-1",
                 wrapLabel ? "whitespace-pre-wrap wrap-anywhere" : "truncate",
                 selectableLabel && "select-text!",
                 headingClass,
@@ -781,6 +791,12 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
               </span>
             ) : null}
             {mcpSignIn}
+            {externalWrite ? (
+              <span className="inline-flex shrink-0 items-center gap-1 self-center text-xs font-medium text-warning">
+                <PencilIcon aria-hidden className="size-3" />
+                <T>Writes</T>
+              </span>
+            ) : null}
           </p>
         </div>
       }
@@ -864,7 +880,13 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
         />
       ) : null}
       {expanded && isReasoning ? <ReasoningTraceContent entries={[workEntry]} /> : null}
+      {expanded && reply ? (
+        <WorkLogDetails kind="panel">
+          <McpReplyCard reply={reply} />
+        </WorkLogDetails>
+      ) : null}
       {expanded &&
+      !reply &&
       !isReasoning &&
       !labelOnly &&
       !workEntry.questionAnswer &&
