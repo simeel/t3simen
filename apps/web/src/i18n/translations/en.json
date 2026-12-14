@@ -23179,5 +23179,22 @@
   "1b8cfc667adcf52e": "Reset open threads at your last message to default",
   "e49e4b1059a2797c": "scroll position anchor jump bottom end last message reply start reading",
   "f2e105ed82b1ed6f": "Loading skipped items…",
-  "6b499328e2821246": "Load skipped items"
+  "6b499328e2821246": "Load skipped items",
+  "dc19119f26c4343f": [
+    ["count", "plural", { "one": [["count"], " send"], "other": [["count"], " sends"] }]
+  ],
+  "cdb3531f9100308b": [
+    ["count", "plural", { "one": [["count"], " write"], "other": [["count"], " writes"] }]
+  ],
+  "4fef33ceaaca8075": ["Reply to ticket ", { "i": 1, "v": "v" }],
+  "2a3f87e464324584": "Reply in chat",
+  "8dd1af28f77c440a": "Reply",
+  "9f2fc47988982e00": "Notes for the approver",
+  "ee5ad08cf276f373": "Sends",
+  "b5c71711bbb3dc61": "Writes",
+  "5fd15fd6466572b7": "Remove from sidebar",
+  "d943400ad6c62785": "Show in sidebar",
+  "5402c30dbb16b80b": ["Could not run ", ["title"]],
+  "c753b395e506abbe": ["Started ", ["title"]],
+  "5e86ed2338772555": "Routines"
 }

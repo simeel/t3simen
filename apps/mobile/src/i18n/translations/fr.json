@@ -14167,5 +14167,17 @@
   "280f5129804c69ed": [["label"], " (facultatif)"],
   "025dcc42eb22e58a": "Ouvrir les fils à votre dernier message",
   "3b2d9ef9d4799c03": "Ouverture des fils",
-  "a4b4399b75cd2179": "Affiche votre dernier message en haut avec la réponse en dessous, au lieu d’aller directement à la fin."
+  "a4b4399b75cd2179": "Affiche votre dernier message en haut avec la réponse en dessous, au lieu d’aller directement à la fin.",
+  "dc19119f26c4343f": [
+    ["count", "plural", { "one": [["count"], " envoi"], "other": [["count"], " envois"] }]
+  ],
+  "cdb3531f9100308b": [
+    ["count", "plural", { "one": [["count"], " écriture"], "other": [["count"], " écritures"] }]
+  ],
+  "ee5ad08cf276f373": "Envoie",
+  "b5c71711bbb3dc61": "Écrit",
+  "4fef33ceaaca8075": ["Réponse au ticket ", { "i": 1, "v": "v" }],
+  "2a3f87e464324584": "Réponse dans le chat",
+  "8dd1af28f77c440a": "Réponse",
+  "9f2fc47988982e00": "Notes pour la personne qui approuve"
 }

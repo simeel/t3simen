@@ -23320,5 +23320,22 @@
   "1b8cfc667adcf52e": "Återställ öppna trådar vid ditt senaste meddelande",
   "e49e4b1059a2797c": "rulla position ankare hoppa botten slut senaste meddelande svar början läsa",
   "f2e105ed82b1ed6f": "Läser in överhoppade objekt…",
-  "6b499328e2821246": "Läs in överhoppade objekt"
+  "6b499328e2821246": "Läs in överhoppade objekt",
+  "dc19119f26c4343f": [
+    ["count", "plural", { "one": [["count"], " utskick"], "other": [["count"], " utskick"] }]
+  ],
+  "cdb3531f9100308b": [
+    ["count", "plural", { "one": [["count"], " skrivning"], "other": [["count"], " skrivningar"] }]
+  ],
+  "4fef33ceaaca8075": ["Svar på ärende ", { "i": 1, "v": "v" }],
+  "2a3f87e464324584": "Svar i chatten",
+  "8dd1af28f77c440a": "Svar",
+  "9f2fc47988982e00": "Anteckningar till den som godkänner",
+  "ee5ad08cf276f373": "Skickar",
+  "b5c71711bbb3dc61": "Skriver",
+  "5fd15fd6466572b7": "Ta bort från sidofältet",
+  "d943400ad6c62785": "Visa i sidofältet",
+  "5402c30dbb16b80b": ["Kunde inte köra ", ["title"]],
+  "c753b395e506abbe": ["Startade ", ["title"]],
+  "5e86ed2338772555": "Rutiner"
 }

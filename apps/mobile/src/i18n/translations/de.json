@@ -14159,5 +14159,21 @@
   "280f5129804c69ed": [["label"], " (optional)"],
   "025dcc42eb22e58a": "Threads bei deiner letzten Nachricht öffnen",
   "3b2d9ef9d4799c03": "Threads öffnen",
-  "a4b4399b75cd2179": "Zeigt deine letzte Nachricht oben und die Antwort darunter, statt ans Ende zu springen."
+  "a4b4399b75cd2179": "Zeigt deine letzte Nachricht oben und die Antwort darunter, statt ans Ende zu springen.",
+  "dc19119f26c4343f": [
+    ["count", "plural", { "one": [["count"], " Versand"], "other": [["count"], " Versendungen"] }]
+  ],
+  "cdb3531f9100308b": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " Schreibzugriff"], "other": [["count"], " Schreibzugriffe"] }
+    ]
+  ],
+  "ee5ad08cf276f373": "Sendet",
+  "b5c71711bbb3dc61": "Schreibt",
+  "4fef33ceaaca8075": ["Antwort auf Ticket ", { "i": 1, "v": "v" }],
+  "2a3f87e464324584": "Antwort im Chat",
+  "8dd1af28f77c440a": "Antwort",
+  "9f2fc47988982e00": "Notizen für die freigebende Person"
 }
