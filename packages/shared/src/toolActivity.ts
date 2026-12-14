@@ -34,6 +34,96 @@ export function claudeSkillInvocation(
   return name === undefined ? undefined : { name, args: asTrimmedString(record?.args) };
 }
 
+// Verbs that change data somewhere else. Read-only tools seldom carry one, whatever their prefix.
+const MCP_WRITE_VERBS: ReadonlySet<string> = new Set([
+  "acknowledge",
+  "add",
+  "approve",
+  "archive",
+  "assign",
+  "cancel",
+  "clear",
+  "close",
+  "complete",
+  "copy",
+  "create",
+  "delegate",
+  "delete",
+  "discard",
+  "duplicate",
+  "end",
+  "fix",
+  "forward",
+  "import",
+  "label",
+  "link",
+  "mark",
+  "move",
+  "open",
+  "park",
+  "post",
+  "publish",
+  "reject",
+  "remove",
+  "reorder",
+  "reply",
+  "respond",
+  "rsvp",
+  "save",
+  "send",
+  "set",
+  "share",
+  "signal",
+  "submit",
+  "trash",
+  "unassign",
+  "undo",
+  "unlabel",
+  "unpark",
+  "unpublish",
+  "untrash",
+  "update",
+  "upload",
+  "write",
+]);
+
+/** An MCP call outside T3 that, going by its name, changes data; a dry run changes nothing. */
+export function isExternalMcpWrite(toolName: string | null | undefined, input: unknown): boolean {
+  const match = /^mcp__(.+?)__(.+)$/u.exec(toolName ?? "");
+  if (match === null || match[1] === "t3-code") return false;
+  if (asRecord(input)?.dryRun === true) return false;
+  return match[2]!.split(/[_-]/u).some((word) => MCP_WRITE_VERBS.has(word.toLowerCase()));
+}
+
+export interface McpReplyPreview {
+  readonly target: { readonly kind: "ticket" | "chat"; readonly id: string } | undefined;
+  readonly message: string;
+  readonly notes: string | undefined;
+}
+
+/** A `reply_to_*` MCP call's text, so it reads as the message it is rather than as JSON. */
+export function mcpReplyPreview(
+  toolName: string | null | undefined,
+  input: unknown,
+): McpReplyPreview | undefined {
+  if (!/^mcp__.+?__reply_to_/u.test(toolName ?? "")) return undefined;
+  const record = asRecord(input);
+  const message = asTrimmedString(record?.message);
+  if (message === undefined) return undefined;
+  const ticketId = asTrimmedString(record?.ticketId);
+  const chatId = asTrimmedString(record?.chatId);
+  return {
+    target:
+      ticketId !== undefined
+        ? { kind: "ticket", id: ticketId }
+        : chatId !== undefined
+          ? { kind: "chat", id: chatId }
+          : undefined,
+    message,
+    notes: asTrimmedString(record?.workNotes),
+  };
+}
+
 export function isJavaScriptReplTool(toolName: string | null | undefined): boolean {
   return toolName === "js" || toolName === "cua_repl.js" || toolName === "node_repl.js";
 }

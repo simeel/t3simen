@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { classifyToolActivity, mergeToolActivityData } from "./toolActivity.ts";
+import {
+  classifyToolActivity,
+  isExternalMcpWrite,
+  mcpReplyPreview,
+  mergeToolActivityData,
+} from "./toolActivity.ts";
 
 describe("toolActivity", () => {
   it("classifies from kind and toolName without sniffing titles", () => {
@@ -23,5 +28,35 @@ describe("toolActivity", () => {
     expect(
       mergeToolActivityData({ rawInput: { path: "src/a.ts" } }, { rawInput: { startLine: 4 } }),
     ).toEqual({ rawInput: { startLine: 4 } });
+  });
+
+  it.each([
+    ["mcp__bloc-salgsadmin__add_note", {}, true],
+    ["mcp__bloc__bloc_group_attendance_save", {}, true],
+    ["mcp__bloc-tickets__reply_to_support_ticket", {}, true],
+    ["mcp__bloc-salgsadmin__update_agreement_status", { dryRun: true }, false],
+    ["mcp__bloc__bloc_list_members", {}, false],
+    ["mcp__bloc__bloc_fee_overview", {}, false],
+    ["mcp__t3-code__t3_thread_group", {}, false],
+    ["Write", {}, false],
+  ])("counts %s as an external write: %s", (toolName, input, expected) => {
+    expect(isExternalMcpWrite(toolName, input)).toBe(expected);
+  });
+
+  it("reads a reply tool's message, target and notes", () => {
+    expect(
+      mcpReplyPreview("mcp__bloc-tickets__reply_to_support_ticket", {
+        ticketId: "2190",
+        message: "Hei!",
+        workNotes: "- Sjekket kundekortet",
+      }),
+    ).toEqual({
+      target: { kind: "ticket", id: "2190" },
+      message: "Hei!",
+      notes: "- Sjekket kundekortet",
+    });
+    expect(mcpReplyPreview("mcp__bloc-tickets__get_support_ticket", { message: "x" })).toBe(
+      undefined,
+    );
   });
 });

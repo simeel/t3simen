@@ -23221,5 +23221,16 @@
   "ca834f7ebabb9f37": [["label"], ": ", ["used"], " % usado entre ", ["accounts"], " cuentas"],
   "39b83a62239554fc": "Restablecer la dirección de las barras de límites de uso al valor predeterminado",
   "1d28859f957f9a4b": "Usado",
-  "4817dcff4ca87b3a": ["Debería haberse usado un ", ["elapsed"], "% a estas alturas"]
+  "4817dcff4ca87b3a": ["Debería haberse usado un ", ["elapsed"], "% a estas alturas"],
+  "b5c71711bbb3dc61": "Escribe",
+  "4fef33ceaaca8075": [
+    "Respuesta al ticket ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "2a3f87e464324584": "Respuesta en el chat",
+  "8dd1af28f77c440a": "Respuesta",
+  "9f2fc47988982e00": "Notas para quien aprueba"
 }

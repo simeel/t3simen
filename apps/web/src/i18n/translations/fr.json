@@ -23328,5 +23328,16 @@
   "ca834f7ebabb9f37": [["label"], " : ", ["used"], " % utilisé sur ", ["accounts"], " comptes"],
   "39b83a62239554fc": "Réinitialiser le sens des barres de limite d’utilisation à la valeur par défaut",
   "1d28859f957f9a4b": "Utilisé",
-  "4817dcff4ca87b3a": [["elapsed"], " % utilisé à ce stade"]
+  "4817dcff4ca87b3a": [["elapsed"], " % utilisé à ce stade"],
+  "b5c71711bbb3dc61": "Écrit",
+  "4fef33ceaaca8075": [
+    "Réponse au ticket ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "2a3f87e464324584": "Réponse dans le chat",
+  "8dd1af28f77c440a": "Réponse",
+  "9f2fc47988982e00": "Notes pour la personne qui approuve"
 }

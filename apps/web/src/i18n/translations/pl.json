@@ -24856,5 +24856,16 @@
   "ca834f7ebabb9f37": [["label"], ": wykorzystano ", ["used"], "% na ", ["accounts"], " kontach"],
   "39b83a62239554fc": "Zresetuj kierunek pasków limitów użycia do domyślnego",
   "1d28859f957f9a4b": "Wykorzystano",
-  "4817dcff4ca87b3a": ["Do tej pory wykorzystano ", ["elapsed"], "%"]
+  "4817dcff4ca87b3a": ["Do tej pory wykorzystano ", ["elapsed"], "%"],
+  "b5c71711bbb3dc61": "Zapisuje",
+  "4fef33ceaaca8075": [
+    "Odpowiedź na zgłoszenie ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "2a3f87e464324584": "Odpowiedź na czacie",
+  "8dd1af28f77c440a": "Odpowiedź",
+  "9f2fc47988982e00": "Notatki dla zatwierdzającego"
 }

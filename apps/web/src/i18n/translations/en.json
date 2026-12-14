@@ -22921,5 +22921,16 @@
   "ca834f7ebabb9f37": [["label"], ": ", ["used"], "% used across ", ["accounts"], " accounts"],
   "39b83a62239554fc": "Reset usage limit bar direction to default",
   "1d28859f957f9a4b": "Used",
-  "4817dcff4ca87b3a": [["elapsed"], "% used by now"]
+  "4817dcff4ca87b3a": [["elapsed"], "% used by now"],
+  "b5c71711bbb3dc61": "Writes",
+  "4fef33ceaaca8075": [
+    "Reply to ticket ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "2a3f87e464324584": "Reply in chat",
+  "8dd1af28f77c440a": "Reply",
+  "9f2fc47988982e00": "Notes for the approver"
 }

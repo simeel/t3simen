@@ -23062,5 +23062,16 @@
   "ca834f7ebabb9f37": [["label"], ": ", ["used"], " % använt över ", ["accounts"], " konton"],
   "39b83a62239554fc": "Återställ riktning för användningsgränsstaplar till standard",
   "1d28859f957f9a4b": "Använt",
-  "4817dcff4ca87b3a": [["elapsed"], " % använt vid det här laget"]
+  "4817dcff4ca87b3a": [["elapsed"], " % använt vid det här laget"],
+  "b5c71711bbb3dc61": "Skriver",
+  "4fef33ceaaca8075": [
+    "Svar på ärende ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "2a3f87e464324584": "Svar i chatten",
+  "8dd1af28f77c440a": "Svar",
+  "9f2fc47988982e00": "Anteckningar till den som godkänner"
 }
