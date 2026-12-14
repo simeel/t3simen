@@ -2,7 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import {
   classifyToolActivity,
-  isExternalMcpWrite,
+  externalMcpEffect,
   mcpReplyPreview,
   mergeToolActivityData,
 } from "./toolActivity.ts";
@@ -31,16 +31,22 @@ describe("toolActivity", () => {
   });
 
   it.each([
-    ["mcp__bloc-salgsadmin__add_note", {}, true],
-    ["mcp__bloc__bloc_group_attendance_save", {}, true],
-    ["mcp__bloc-tickets__reply_to_support_ticket", {}, true],
-    ["mcp__bloc-salgsadmin__update_agreement_status", { dryRun: true }, false],
-    ["mcp__bloc__bloc_list_members", {}, false],
-    ["mcp__bloc__bloc_fee_overview", {}, false],
-    ["mcp__t3-code__t3_thread_group", {}, false],
-    ["Write", {}, false],
-  ])("counts %s as an external write: %s", (toolName, input, expected) => {
-    expect(isExternalMcpWrite(toolName, input)).toBe(expected);
+    ["mcp__bloc-salgsadmin__add_note", {}, "write"],
+    ["mcp__bloc__bloc_group_attendance_save", {}, "write"],
+    ["mcp__bloc-tickets__reply_to_support_ticket", {}, "write"],
+    ["mcp__bloc-tickets__reply_to_support_ticket", { sendNow: true }, "send"],
+    ["mcp__bloc-tickets__reply_to_support_chat", {}, "send"],
+    ["mcp__gmail__send_message", {}, "send"],
+    ["mcp__bloc__bloc_group_message", {}, "send"],
+    ["mcp__gmail__trash_message", {}, "write"],
+    ["mcp__gmail__get_message", {}, undefined],
+    ["mcp__bloc-salgsadmin__update_agreement_status", { dryRun: true }, undefined],
+    ["mcp__bloc__bloc_list_members", {}, undefined],
+    ["mcp__bloc__bloc_fee_overview", {}, undefined],
+    ["mcp__t3-code__t3_thread_group", {}, undefined],
+    ["Write", {}, undefined],
+  ])("classifies %s %j as %s", (toolName, input, expected) => {
+    expect(externalMcpEffect(toolName, input)).toBe(expected);
   });
 
   it("reads a reply tool's message, target and notes", () => {

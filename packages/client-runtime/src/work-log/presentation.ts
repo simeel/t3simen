@@ -24,6 +24,7 @@ import { formatTokens } from "@t3tools/shared/usageFormat";
 import {
   classifyToolActivity,
   collectToolFilePaths,
+  externalMcpEffect,
   formatSearchToolLabel,
 } from "@t3tools/shared/toolActivity";
 import { toolOutputIndicatesFailure } from "@t3tools/shared/toolOutput";
@@ -952,7 +953,36 @@ export function summarizeToolGroup(
       ? label
       : label.charAt(0).toLowerCase() + label.slice(1),
   );
-  const summary = joinClauses(sentenceLabels, resolve);
+  let writes = 0;
+  let sends = 0;
+  for (const entry of entries) {
+    const effect = externalMcpEffect(workEntryToolName(entry), workEntryToolInput(entry));
+    if (effect === "send") sends += 1;
+    else if (effect === "write") writes += 1;
+  }
+  const effects = [
+    ...(sends > 0
+      ? [
+          resolve(
+            msg`${plural(
+              { count: sends },
+              { one: part`${{ count: sends }} send`, other: part`${{ count: sends }} sends` },
+            )}`,
+          ),
+        ]
+      : []),
+    ...(writes > 0
+      ? [
+          resolve(
+            msg`${plural(
+              { count: writes },
+              { one: part`${{ count: writes }} write`, other: part`${{ count: writes }} writes` },
+            )}`,
+          ),
+        ]
+      : []),
+  ];
+  const summary = [joinClauses(sentenceLabels, resolve), ...effects].join(" · ");
   return { summary, hasFailure: summaries.some((group) => group.failedCount > 0) };
 }
 

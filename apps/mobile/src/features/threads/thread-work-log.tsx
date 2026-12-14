@@ -16,7 +16,8 @@ import {
   userInputRequestQuestions,
 } from "@t3tools/client-runtime/work-log/user-input";
 import * as Haptics from "expo-haptics";
-import { T, useGT, useMessages, plural, part } from "gt-react-native";
+import { T, Var, useGT, useMessages, plural, part } from "gt-react-native";
+import { externalMcpEffect, mcpReplyPreview } from "@t3tools/shared/toolActivity";
 import { Image } from "expo-image";
 import { type AppSymbolName, SymbolView } from "../../components/ui/AppSymbol";
 import { MaskedView } from "@expo/ui/community/masked-view";
@@ -1215,6 +1216,14 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
           : gt`Loading output…`;
   const isRead = toolGroupAction(row.workEntry) === "read";
   const shownItem = fetchedItem ?? row.projectedItem.item;
+  const externalEffect =
+    shownItem.type === "dynamic_tool"
+      ? externalMcpEffect(shownItem.toolName, shownItem.input)
+      : undefined;
+  const reply =
+    expanded && shownItem.type === "dynamic_tool"
+      ? mcpReplyPreview(shownItem.toolName, shownItem.input)
+      : undefined;
   const call =
     expanded && !isRead && shownItem.type === "command_execution"
       ? toolCallLines({ command: shownItem.input })
@@ -1421,6 +1430,17 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
                 tone={isUsageLimit ? "warning" : iconIsDestructive ? "danger" : "default"}
               >
                 {displayText}
+                {externalEffect === "send" ? (
+                  <Text className="font-t3-medium text-adaptive-rose-600-400">
+                    {"  "}
+                    <T>Sends</T>
+                  </Text>
+                ) : externalEffect === "write" ? (
+                  <Text className="font-t3-medium text-warning-foreground">
+                    {"  "}
+                    <T>Writes</T>
+                  </Text>
+                ) : null}
               </WorkLogLabel>
             )}
           </>
@@ -1535,6 +1555,33 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
                   </Text>
                 ) : null}
               </>
+            ) : reply ? (
+              <View className="gap-1.5">
+                <Text className="text-2xs text-foreground-muted">
+                  {reply.target?.kind === "ticket" ? (
+                    <T>
+                      Reply to ticket <Var>{reply.target.id}</Var>
+                    </T>
+                  ) : reply.target?.kind === "chat" ? (
+                    <T>Reply in chat</T>
+                  ) : (
+                    <T>Reply</T>
+                  )}
+                </Text>
+                <Text selectable className="text-sm leading-normal text-foreground">
+                  {reply.message}
+                </Text>
+                {reply.notes !== undefined ? (
+                  <>
+                    <Text className="mt-1 text-2xs text-foreground-muted">
+                      <T>Notes for the approver</T>
+                    </Text>
+                    <Text selectable className="text-xs leading-normal text-foreground-muted">
+                      {reply.notes}
+                    </Text>
+                  </>
+                ) : null}
+              </View>
             ) : call ? (
               [
                 call.command ? (

@@ -87,12 +87,35 @@ const MCP_WRITE_VERBS: ReadonlySet<string> = new Set([
   "write",
 ]);
 
-/** An MCP call outside T3 that, going by its name, changes data; a dry run changes nothing. */
-export function isExternalMcpWrite(toolName: string | null | undefined, input: unknown): boolean {
-  const match = /^mcp__(.+?)__(.+)$/u.exec(toolName ?? "");
-  if (match === null || match[1] === "t3-code") return false;
-  if (asRecord(input)?.dryRun === true) return false;
-  return match[2]!.split(/[_-]/u).some((word) => MCP_WRITE_VERBS.has(word.toLowerCase()));
+const MCP_SEND_VERBS: ReadonlySet<string> = new Set(["send", "forward", "publish", "reply"]);
+const MCP_READ_VERBS: ReadonlySet<string> = new Set(["get", "list", "read", "search", "find"]);
+
+export type ExternalMcpEffect = "send" | "write";
+
+/**
+ * What an MCP call outside T3 does to the world, going by its name: `send` reaches people at
+ * once, `write` changes data. A dry run, and a help desk reply saved as a draft, send nothing.
+ */
+export function externalMcpEffect(
+  toolName: string | null | undefined,
+  input: unknown,
+): ExternalMcpEffect | undefined {
+  // Claude names MCP tools `mcp__<server>__<tool>`; Codex `<server>.<tool>`.
+  const match =
+    /^mcp__(.+?)__(.+)$/u.exec(toolName ?? "") ??
+    /^([a-z][a-z0-9_-]*)\.(.+)$/u.exec(toolName ?? "");
+  if (match === null || match[1] === "t3-code") return undefined;
+  const record = asRecord(input);
+  if (record?.dryRun === true) return undefined;
+  const words = match[2]!.toLowerCase().split(/[_-]/u);
+  const draftReply = match[2] === "reply_to_support_ticket" && record?.sendNow !== true;
+  const write = words.some((word) => MCP_WRITE_VERBS.has(word));
+  if (!draftReply && words.some((word) => MCP_SEND_VERBS.has(word))) return "send";
+  // A bare `..._message` tool, such as a group message, sends; get_message or trash_message do not.
+  if (words.at(-1) === "message" && !write && !words.some((word) => MCP_READ_VERBS.has(word))) {
+    return "send";
+  }
+  return write ? "write" : undefined;
 }
 
 export interface McpReplyPreview {
