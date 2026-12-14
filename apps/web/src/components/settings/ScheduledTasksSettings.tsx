@@ -17,6 +17,8 @@ import {
   MoreHorizontalIcon,
   PackageIcon,
   PencilIcon,
+  PinIcon,
+  PinOffIcon,
   PlayIcon,
   GitBranchIcon,
   PlusIcon,
@@ -69,7 +71,11 @@ import {
 import { msg, T, useGT, useLocale, useMessages, Var, plural, part, type Msg } from "gt-react";
 import { m } from "../../i18n/messages";
 
-import { useClientSettings, useEnvironmentSettings } from "../../hooks/useSettings";
+import {
+  updateClientSettings,
+  useClientSettings,
+  useEnvironmentSettings,
+} from "../../hooks/useSettings";
 import { getCustomModelOptionsByInstance, selectsPlanAgent } from "../../modelSelection";
 import { providerInstanceEntriesFor } from "../../providerInstances";
 import { usePrimaryCloudLinkState } from "../../cloud/cloudLinkState";
@@ -945,6 +951,14 @@ function ScheduledTaskRow({
   const [busy, setBusy] = useState(false);
   const [deliveriesOpen, setDeliveriesOpen] = useState(false);
   const isWebhook = task.schedule.type === "webhook";
+  const pinnedIds = useClientSettings((settings) => settings.sidebarRoutineTaskIds);
+  const pinned = pinnedIds.includes(task.id);
+  const togglePinned = () =>
+    void updateClientSettings({
+      sidebarRoutineTaskIds: pinned
+        ? pinnedIds.filter((id) => id !== task.id)
+        : [...pinnedIds, task.id],
+    });
   const toggle = useAtomCommand(serverEnvironment.setScheduledTaskEnabled, {
     label: "scheduled task enabled",
   });
@@ -1050,6 +1064,12 @@ function ScheduledTaskRow({
                 <PencilIcon />
                 <T>Edit</T>
               </MenuItem>
+              {isWebhook ? null : (
+                <MenuItem onClick={togglePinned}>
+                  {pinned ? <PinOffIcon /> : <PinIcon />}
+                  {pinned ? <T>Remove from sidebar</T> : <T>Show in sidebar</T>}
+                </MenuItem>
+              )}
               {isWebhook ? (
                 <MenuItem onClick={() => setDeliveriesOpen(true)}>
                   <InboxIcon />
