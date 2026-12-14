@@ -30,7 +30,7 @@ import {
 } from "@t3tools/client-runtime/work-log/item-detail";
 import {
   claudeSkillInvocation,
-  isExternalMcpWrite,
+  externalMcpEffect,
   mcpReplyPreview,
 } from "@t3tools/shared/toolActivity";
 import { McpReplyCard } from "./McpReplyCard";
@@ -54,6 +54,7 @@ import {
   CircleAlertIcon,
   ExternalLinkIcon,
   PencilIcon,
+  SendIcon,
   XIcon,
   RotateCcwIcon,
 } from "lucide-react";
@@ -601,8 +602,10 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
     payload?.type === "dynamic_tool"
       ? claudeSkillInvocation(payload.toolName, payload.input)
       : undefined;
-  const externalWrite =
-    payload?.type === "dynamic_tool" && isExternalMcpWrite(payload.toolName, payload.input);
+  const externalEffect =
+    payload?.type === "dynamic_tool"
+      ? externalMcpEffect(payload.toolName, payload.input)
+      : undefined;
   const reply =
     payload?.type === "dynamic_tool" ? mcpReplyPreview(payload.toolName, payload.input) : undefined;
   const fileRead = toolGroupAction(workEntry) === "read";
@@ -749,7 +752,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
                   : undefined
               }
               className={cn(
-                answerPreview || mcpSignIn || externalWrite ? "min-w-0" : "min-w-0 flex-1",
+                answerPreview || mcpSignIn || externalEffect ? "min-w-0" : "min-w-0 flex-1",
                 wrapLabel ? "whitespace-pre-wrap select-text! wrap-anywhere" : "truncate",
                 headingClass,
               )}
@@ -787,7 +790,12 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
               </span>
             ) : null}
             {mcpSignIn}
-            {externalWrite ? (
+            {externalEffect === "send" ? (
+              <span className="inline-flex shrink-0 items-center gap-1 self-center text-xs font-medium text-destructive">
+                <SendIcon aria-hidden className="size-3" />
+                <T>Sends</T>
+              </span>
+            ) : externalEffect === "write" ? (
               <span className="inline-flex shrink-0 items-center gap-1 self-center text-xs font-medium text-warning">
                 <PencilIcon aria-hidden className="size-3" />
                 <T>Writes</T>

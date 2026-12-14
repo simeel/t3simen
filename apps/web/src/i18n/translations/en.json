@@ -22932,5 +22932,26 @@
   ],
   "2a3f87e464324584": "Reply in chat",
   "8dd1af28f77c440a": "Reply",
-  "9f2fc47988982e00": "Notes for the approver"
+  "9f2fc47988982e00": "Notes for the approver",
+  "dc19119f26c4343f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " send"],
+        "other": [["count"], " sends"]
+      }
+    ]
+  ],
+  "cdb3531f9100308b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " write"],
+        "other": [["count"], " writes"]
+      }
+    ]
+  ],
+  "ee5ad08cf276f373": "Sends"
 }

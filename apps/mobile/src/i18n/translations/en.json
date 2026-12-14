@@ -13882,6 +13882,45 @@
     "% used by now"
   ],
   "7a101aceb8045610": [
-    ["count", "plural", { "one": [["count"], " running"], "other": [["count"], " running"] }]
-  ]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " running"],
+        "other": [["count"], " running"]
+      }
+    ]
+  ],
+  "dc19119f26c4343f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " send"],
+        "other": [["count"], " sends"]
+      }
+    ]
+  ],
+  "cdb3531f9100308b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " write"],
+        "other": [["count"], " writes"]
+      }
+    ]
+  ],
+  "ee5ad08cf276f373": "Sends",
+  "b5c71711bbb3dc61": "Writes",
+  "4fef33ceaaca8075": [
+    "Reply to ticket ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "2a3f87e464324584": "Reply in chat",
+  "8dd1af28f77c440a": "Reply",
+  "9f2fc47988982e00": "Notes for the approver"
 }

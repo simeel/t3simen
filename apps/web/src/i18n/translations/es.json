@@ -23232,5 +23232,26 @@
   ],
   "2a3f87e464324584": "Respuesta en el chat",
   "8dd1af28f77c440a": "Respuesta",
-  "9f2fc47988982e00": "Notas para quien aprueba"
+  "9f2fc47988982e00": "Notas para quien aprueba",
+  "dc19119f26c4343f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " envío"],
+        "other": [["count"], " envíos"]
+      }
+    ]
+  ],
+  "cdb3531f9100308b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " escritura"],
+        "other": [["count"], " escrituras"]
+      }
+    ]
+  ],
+  "ee5ad08cf276f373": "Envía"
 }

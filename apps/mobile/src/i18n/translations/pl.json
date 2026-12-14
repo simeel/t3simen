@@ -15198,5 +15198,41 @@
         "other": [["count"], " działa"]
       }
     ]
-  ]
+  ],
+  "dc19119f26c4343f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " wysyłka"],
+        "few": [["count"], " wysyłki"],
+        "many": [["count"], " wysyłek"],
+        "other": [["count"], " wysyłki"]
+      }
+    ]
+  ],
+  "cdb3531f9100308b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " zapis"],
+        "few": [["count"], " zapisy"],
+        "many": [["count"], " zapisów"],
+        "other": [["count"], " zapisu"]
+      }
+    ]
+  ],
+  "ee5ad08cf276f373": "Wysyła",
+  "b5c71711bbb3dc61": "Zapisuje",
+  "4fef33ceaaca8075": [
+    "Odpowiedź na zgłoszenie ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "2a3f87e464324584": "Odpowiedź na czacie",
+  "8dd1af28f77c440a": "Odpowiedź",
+  "9f2fc47988982e00": "Notatki dla zatwierdzającego"
 }

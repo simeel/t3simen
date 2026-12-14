@@ -13947,6 +13947,45 @@
     " % använt vid det här laget"
   ],
   "7a101aceb8045610": [
-    ["count", "plural", { "one": [["count"], " körs"], "other": [["count"], " körs"] }]
-  ]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " körs"],
+        "other": [["count"], " körs"]
+      }
+    ]
+  ],
+  "dc19119f26c4343f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " utskick"],
+        "other": [["count"], " utskick"]
+      }
+    ]
+  ],
+  "cdb3531f9100308b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " skrivning"],
+        "other": [["count"], " skrivningar"]
+      }
+    ]
+  ],
+  "ee5ad08cf276f373": "Skickar",
+  "b5c71711bbb3dc61": "Skriver",
+  "4fef33ceaaca8075": [
+    "Svar på ärende ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "2a3f87e464324584": "Svar i chatten",
+  "8dd1af28f77c440a": "Svar",
+  "9f2fc47988982e00": "Anteckningar till den som godkänner"
 }
