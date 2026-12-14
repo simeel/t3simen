@@ -23324,5 +23324,10 @@
       }
     ]
   ],
-  "ee5ad08cf276f373": "Sendet"
+  "ee5ad08cf276f373": "Sendet",
+  "5fd15fd6466572b7": "Aus der Seitenleiste entfernen",
+  "d943400ad6c62785": "In der Seitenleiste anzeigen",
+  "5402c30dbb16b80b": [["title"], " konnte nicht ausgeführt werden"],
+  "c753b395e506abbe": [["title"], " gestartet"],
+  "5e86ed2338772555": "Routinen"
 }

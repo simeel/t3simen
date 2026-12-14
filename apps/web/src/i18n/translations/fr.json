@@ -23360,5 +23360,10 @@
       }
     ]
   ],
-  "ee5ad08cf276f373": "Envoie"
+  "ee5ad08cf276f373": "Envoie",
+  "5fd15fd6466572b7": "Retirer de la barre latérale",
+  "d943400ad6c62785": "Afficher dans la barre latérale",
+  "5402c30dbb16b80b": ["Impossible d’exécuter ", ["title"]],
+  "c753b395e506abbe": [["title"], " a démarré"],
+  "5e86ed2338772555": "Routines"
 }

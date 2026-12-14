@@ -23094,5 +23094,10 @@
       }
     ]
   ],
-  "ee5ad08cf276f373": "Skickar"
+  "ee5ad08cf276f373": "Skickar",
+  "5fd15fd6466572b7": "Ta bort från sidofältet",
+  "d943400ad6c62785": "Visa i sidofältet",
+  "5402c30dbb16b80b": ["Kunde inte köra ", ["title"]],
+  "c753b395e506abbe": ["Startade ", ["title"]],
+  "5e86ed2338772555": "Rutiner"
 }

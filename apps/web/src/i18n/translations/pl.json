@@ -24892,5 +24892,10 @@
       }
     ]
   ],
-  "ee5ad08cf276f373": "Wysyła"
+  "ee5ad08cf276f373": "Wysyła",
+  "5fd15fd6466572b7": "Usuń z paska bocznego",
+  "d943400ad6c62785": "Pokaż na pasku bocznym",
+  "5402c30dbb16b80b": ["Nie można uruchomić ", ["title"]],
+  "c753b395e506abbe": ["Uruchomiono ", ["title"]],
+  "5e86ed2338772555": "Rutyny"
 }

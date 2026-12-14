@@ -23261,5 +23261,10 @@
       }
     ]
   ],
-  "ee5ad08cf276f373": "Envia"
+  "ee5ad08cf276f373": "Envia",
+  "5fd15fd6466572b7": "Remover da barra lateral",
+  "d943400ad6c62785": "Mostrar na barra lateral",
+  "5402c30dbb16b80b": ["Não foi possível executar ", ["title"]],
+  "c753b395e506abbe": [["title"], " iniciado"],
+  "5e86ed2338772555": "Rotinas"
 }
