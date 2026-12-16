@@ -11,6 +11,7 @@ import * as RpcSession from "../rpc/session.ts";
 import type { ConnectionCatalogEntry } from "./catalog.ts";
 import * as ConnectionDriver from "./driver.ts";
 import {
+  PrimaryConnectionTarget,
   BearerConnectionTarget,
   ConnectionBlockedError,
   ConnectionTransientError,
@@ -309,6 +310,7 @@ describe("ConnectionDriver", () => {
     });
 
     const makeDriverLayer = (input: {
+      readonly primary?: PrimaryConnectionTarget;
       readonly socketHeaders?: Readonly<Record<string, string>>;
       readonly fetchResponse: () => Promise<Response>;
     }) => {
@@ -319,8 +321,8 @@ describe("ConnectionDriver", () => {
         httpBaseUrl: "https://host.example.test",
         socketUrl: "wss://host.example.test/ws",
         ...(input.socketHeaders ? { socketHeaders: input.socketHeaders } : {}),
-        httpAuthorization: { _tag: "Bearer", token: "legacy-bearer-token" },
-        target,
+        httpAuthorization: input.primary ? null : { _tag: "Bearer", token: "legacy-bearer-token" },
+        target: input.primary ?? target,
       };
       const layer = ConnectionDriver.layer.pipe(
         Layer.provide(
@@ -424,6 +426,36 @@ describe("ConnectionDriver", () => {
         }),
     );
 
+    it.effect.each([401, 200, 503, 0])(
+      "primary cookie handshake failure with session status %i",
+      (status) =>
+        Effect.gen(function* () {
+          const primary = new PrimaryConnectionTarget({
+            environmentId,
+            label: "Mac mini",
+            httpBaseUrl: "https://host.example.test",
+            wsBaseUrl: "wss://host.example.test",
+          });
+          const { layer, fetchCalls } = makeDriverLayer({
+            primary,
+            fetchResponse: () =>
+              status
+                ? Promise.resolve(Response.json({ authenticated: false }, { status }))
+                : Promise.reject(new Error("offline")),
+          });
+          const error = yield* Effect.gen(function* () {
+            const driver = yield* ConnectionDriver.ConnectionDriver;
+            return yield* driver.connect({ ...entry, target: primary }, () => Effect.void);
+          }).pipe(Effect.scoped, Effect.provide(layer), Effect.flip);
+          if (status === 401 || status === 200)
+            expect(error).toMatchObject({
+              _tag: "ConnectionBlockedError",
+              reason: "authentication",
+            });
+          else expect(error).toBe(transportFailure);
+          expect(fetchCalls).toEqual(["https://host.example.test/api/auth/session"]);
+        }),
+    );
     it.effect("does not probe on transport failure when socketHeaders are absent", () =>
       Effect.gen(function* () {
         const { layer, fetchCalls } = makeDriverLayer({

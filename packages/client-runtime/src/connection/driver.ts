@@ -1,3 +1,4 @@
+import { environmentEndpointUrl } from "../environment/endpoint.ts";
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
 import * as Context from "effect/Context";
@@ -16,7 +17,7 @@ import type {
   ConnectionAttemptStage,
   PreparedConnection,
 } from "./model.ts";
-import { ConnectionTransientError } from "./model.ts";
+import { ConnectionBlockedError, ConnectionTransientError } from "./model.ts";
 import { isHostCredentialRefusal, mapRemoteEnvironmentError } from "./errors.ts";
 import * as ConnectionResolver from "./resolver.ts";
 import {
@@ -271,6 +272,43 @@ export const make = Effect.gen(function* () {
       }),
     );
 
+  const probeBrowserSession = (
+    prepared: PreparedConnection,
+    transportError: ConnectionAttemptError,
+  ) =>
+    httpClient.get(environmentEndpointUrl(prepared.httpBaseUrl, "/api/auth/session")).pipe(
+      Effect.flatMap((response) =>
+        response.status === 200
+          ? Effect.map(
+              response.json,
+              (body) =>
+                typeof body === "object" &&
+                body !== null &&
+                "authenticated" in body &&
+                body.authenticated === false,
+            )
+          : Effect.succeed(response.status === 401 || response.status === 403),
+      ),
+      Effect.provideService(FetchHttpClient.RequestInit, {
+        cache: "no-store",
+        credentials: "same-origin",
+      }),
+      Effect.timeout(ROUTE_CHECK_TIMEOUT_MS),
+      Effect.orElseSucceed(() => false),
+      Effect.flatMap((expired) =>
+        Effect.fail(
+          expired
+            ? new ConnectionBlockedError({
+                reason: "authentication",
+                detail: "Pair again to reconnect.",
+                hop: "server",
+                via: "direct",
+              })
+            : transportError,
+        ),
+      ),
+    );
+
   const probeDirectBearerHandshakeFailure = (
     prepared: PreparedConnection,
     bearerToken: string,
@@ -333,11 +371,15 @@ export const make = Effect.gen(function* () {
         }).pipe(
           Effect.catchIf(
             (error) =>
-              directBearerToken !== undefined &&
+              (directBearerToken !== undefined ||
+                (prepared.target._tag === "PrimaryConnectionTarget" &&
+                  prepared.httpAuthorization === null)) &&
               error._tag === "ConnectionTransientError" &&
               error.reason === "transport",
             (transportError) =>
-              probeDirectBearerHandshakeFailure(prepared, directBearerToken!, transportError),
+              directBearerToken === undefined
+                ? probeBrowserSession(prepared, transportError)
+                : probeDirectBearerHandshakeFailure(prepared, directBearerToken, transportError),
           ),
         );
         // The server closes a socket when its session expires, unless the same key renewed it.

@@ -1,3 +1,6 @@
+import { Atom, AsyncResult } from "effect/reactivity";
+import { environmentCatalog } from "../connection/catalog";
+import { primaryEnvironmentIdAtom } from "../state/primaryEnvironment";
 import { type ServerLifecycleWelcomePayload } from "@t3tools/contracts";
 import { scopedProjectKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
 import {
@@ -167,6 +170,22 @@ function RootRouteView() {
   );
 }
 
+const pairingRequiredAtom = Atom.make((get) => {
+  const id = get(primaryEnvironmentIdAtom);
+  if (id === null) return false;
+  const state = AsyncResult.getOrElse(get(environmentCatalog.stateAtom(id)), () => null);
+  return state?.phase === "blocked" && state.lastFailure?.reason === "authentication";
+});
+
+function BrowserPairingRedirect() {
+  const required = useAtomValue(pairingRequiredAtom);
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- A full navigation drops the cached authenticated gate before /pair loads.
+  useEffect(() => {
+    if (required) window.location.replace("/pair");
+  }, [required]);
+  return null;
+}
+
 function RootRouteBranch() {
   const pathname = useLocation({ select: (location) => location.pathname });
   const { authGateState } = Route.useRouteContext();
@@ -201,6 +220,7 @@ function RootRouteBranch() {
         <DesktopWebLinkCoordinator />
       ) : null}
       {isElectron ? <RunningThreadKeepAlive /> : null}
+      {primaryEnvironmentAuthenticated && !isElectron ? <BrowserPairingRedirect /> : null}
       <RelayClientInstallDialog />
       <ConnectOnboardingDialog />
       <SshPasswordPromptDialog />
