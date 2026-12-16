@@ -9276,7 +9276,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesty", "mr": "merge requesty", "other": "pull requesty" }
+            {
+              "cr": "change requesty",
+              "mr": "merge requesty",
+              "other": "pull requesty"
+            }
           ]
         ],
         "many": [
@@ -9285,7 +9289,11 @@
           [
             "term",
             "select",
-            { "cr": "change requestów", "mr": "merge requestów", "other": "pull requestów" }
+            {
+              "cr": "change requestów",
+              "mr": "merge requestów",
+              "other": "pull requestów"
+            }
           ]
         ],
         "one": [
@@ -9294,7 +9302,11 @@
           [
             "term",
             "select",
-            { "cr": "change request", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "change request",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -9303,7 +9315,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesta", "mr": "merge requesta", "other": "pull requesta" }
+            {
+              "cr": "change requesta",
+              "mr": "merge requesta",
+              "other": "pull requesta"
+            }
           ]
         ]
       }
@@ -10297,15 +10313,9 @@
   "5d1c75098c21a509": "Ten link parowania ma nieprawidłowy host backendu.",
   "48b511289e51ad01": "W tym linku parowania brakuje hosta backendu lub tokena.",
   "5c2718d4f7ef8bb4": "Uwierzytelnianie nie powiodło się.",
-  "bc7a91e980bb3f7e": "To środowisko oczekuje zaufanego poświadczenia parowania, zanim aplikacja będzie mogła się połączyć.",
-  "04d7c7702163bd03": "Wpisz token parowania, aby rozpocząć sesję z tym środowiskiem.",
-  "e61e79836e5bca45": "Parowanie zarządzane przez desktop i jednorazowe tokeny parowania są akceptowane dla tego środowiska.",
-  "55713c5bebdb24d3": "To środowisko jest zarządzane przez desktop. Otwórz je z aplikacji desktopowej albo wklej poświadczenie bootstrap, jeśli takie zostało jawnie wydane.",
-  "8ac3744ac74d19db": "To środowisko akceptuje jednorazowe tokeny parowania. Linki parowania mogą otwierać tę stronę bezpośrednio, a możesz też wkleić token tutaj.",
   "7cb779231e4f820f": "Parowanie z tym środowiskiem",
   "99858026f977832b": "Sprawdzanie linku parowania i przygotowywanie Twojej sesji.",
   "fc03a0237e29235f": "Sparuj z tym środowiskiem",
-  "4135d4b702fde4fb": "Wklej jednorazowy token lub sekret parowania",
   "e9e3ed9c04e0efe7": "Parowanie...",
   "05327c6d878240e2": "Ten jednorazowy token parowania został już przesłany. Poproś o nowy link parowania.",
   "82a09ed05494de55": "Łączenie z tym backendem.",
@@ -10319,7 +10329,6 @@
   "62c756d18cdfaa1a": "Parowanie nie powiodło się",
   "d3d17822e1244e3f": "Dodać ten backend?",
   "a27785e04cae4305": "Parowanie backendu",
-  "8049e9ba2e8b4867": "Token parowania",
   "4f7aa9206a014532": [
     "Host:",
     " ",
@@ -14730,7 +14739,17 @@
   "ec4bf0bce12d6b9c": "Podlinkowywanie...",
   "3e42814d5a07cf27": "Podlinkuj",
   "2fa87a620c5db1e0": "Podlinkuj pull requesta",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " chce scalić do ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " chce scalić do ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Nie udało się zapisać dostępu opiekuna",
   "0132728080519974": [
     "Nie udało się skopiować linku do ",
@@ -16576,7 +16595,14 @@
   "90084d8fffa782d8": "Powiązane przez Ciebie",
   "d7ed527e069220cf": "Utworzone z tego wątku",
   "8f6d43742110dd63": "Powiązane przez agenta",
-  "a3d03da7c8b9912e": ["powiązano", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "powiązano",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Znalezione w stacku",
   "edd5611a96a67013": "Odrzucone",
   "3d6039f3e56f6448": "Oczekiwanie na stan hosta",
@@ -17346,7 +17372,12 @@
     [
       "count",
       "plural",
-      { "few": "sekundy", "many": "sekund", "one": "sekunda", "other": "sekundy" }
+      {
+        "few": "sekundy",
+        "many": "sekund",
+        "one": "sekunda",
+        "other": "sekundy"
+      }
     ]
   ],
   "ec045fc4902f8611": "Interwał sprawdzania stanu dostawcy",
@@ -25191,7 +25222,13 @@
       }
     ]
   ],
-  "4fef33ceaaca8075": ["Odpowiedź na zgłoszenie ", { "i": 1, "v": "v" }],
+  "4fef33ceaaca8075": [
+    "Odpowiedź na zgłoszenie ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "2a3f87e464324584": "Odpowiedź na czacie",
   "8dd1af28f77c440a": "Odpowiedź",
   "9f2fc47988982e00": "Notatki dla zatwierdzającego",
@@ -25201,5 +25238,9 @@
   "d943400ad6c62785": "Pokaż na pasku bocznym",
   "5402c30dbb16b80b": ["Nie można uruchomić ", ["title"]],
   "c753b395e506abbe": ["Uruchomiono ", ["title"]],
-  "5e86ed2338772555": "Rutyny"
+  "5e86ed2338772555": "Rutyny",
+  "82eb2a8351a75546": "Otwórz T3 Code na komputerze hosta, aby się połączyć.",
+  "548bb85cccf76ef1": "Na komputerze hosta otwórz T3 Code, przejdź do Ustawienia > Połączenia i utwórz link do parowania.",
+  "e3a8b08bfca6b12c": "Jeśli masz kod parowania, wklej go powyżej.",
+  "b4b5aeef5161a301": "Otwórz link na tym urządzeniu lub wklej kod powyżej."
 }

@@ -9415,15 +9415,9 @@
   "5d1c75098c21a509": "Dieser Kopplungslink enthält einen ungültigen Backend-Host.",
   "48b511289e51ad01": "Diesem Kopplungslink fehlen Backend-Host oder Token.",
   "5c2718d4f7ef8bb4": "Authentifizierung fehlgeschlagen.",
-  "bc7a91e980bb3f7e": "Diese Umgebung erwartet vertrauenswürdige Kopplungsdaten, bevor die App sich verbinden kann.",
-  "04d7c7702163bd03": "Gib ein Kopplungstoken ein, um eine Sitzung mit dieser Umgebung zu starten.",
-  "e61e79836e5bca45": "Für diese Umgebung werden sowohl vom Desktop verwaltete Kopplung als auch einmalige Kopplungstokens akzeptiert.",
-  "55713c5bebdb24d3": "Diese Umgebung wird vom Desktop verwaltet. Öffne sie in der Desktop-App oder füge Bootstrap-Anmeldedaten ein, falls ausdrücklich welche ausgestellt wurden.",
-  "8ac3744ac74d19db": "Diese Umgebung akzeptiert einmalige Kopplungstokens. Kopplungslinks können diese Seite direkt öffnen, oder du fügst das Token hier ein.",
   "7cb779231e4f820f": "Kopplung mit dieser Umgebung",
   "99858026f977832b": "Der Kopplungslink wird geprüft und deine Sitzung vorbereitet.",
   "fc03a0237e29235f": "Mit dieser Umgebung koppeln",
-  "4135d4b702fde4fb": "Einmaltoken oder Kopplungsgeheimnis einfügen",
   "e9e3ed9c04e0efe7": "Wird gekoppelt...",
   "05327c6d878240e2": "Dieses einmalige Kopplungstoken wurde bereits übermittelt. Fordere einen neuen Kopplungslink an.",
   "82a09ed05494de55": "Verbindung mit diesem Backend.",
@@ -9437,7 +9431,6 @@
   "62c756d18cdfaa1a": "Kopplung fehlgeschlagen",
   "d3d17822e1244e3f": "Dieses Backend hinzufügen?",
   "a27785e04cae4305": "Backend wird gekoppelt",
-  "8049e9ba2e8b4867": "Kopplungstoken",
   "4f7aa9206a014532": [
     "Host:",
     " ",
@@ -13737,7 +13730,17 @@
   "ec4bf0bce12d6b9c": "Wird verknüpft...",
   "3e42814d5a07cf27": "Verknüpfen",
   "2fa87a620c5db1e0": "Pull Request verknüpfen",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " möchte mergen in ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " möchte mergen in ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Maintainer-Zugriff konnte nicht gespeichert werden",
   "0132728080519974": [
     [
@@ -15309,7 +15312,14 @@
   "90084d8fffa782d8": "Von dir verknüpft",
   "d7ed527e069220cf": "Aus diesem Thread erstellt",
   "8f6d43742110dd63": "Vom Agenten verknüpft",
-  "a3d03da7c8b9912e": ["verknüpft", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "verknüpft",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Im Stack gefunden",
   "edd5611a96a67013": "Verworfen",
   "3d6039f3e56f6448": "Warte auf Status des Hosts",
@@ -15338,10 +15348,24 @@
   "5f029a6440de2840": "Verknüpfte Elemente nicht verfügbar",
   "f4c3f09d10b451b3": "Die Umgebung des Threads ist nicht verfügbar.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " verknüpft"], "other": [["count"], " verknüpft"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " verknüpft"],
+        "other": [["count"], " verknüpft"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " offen"], "other": [["count"], " offen"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " offen"],
+        "other": [["count"], " offen"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Beobachtet: Der Agent wird geweckt, wenn Checks fertig sind, jemand kommentiert oder der Branch Konflikte hat",
   "15a560968264b0ed": "Öffnen",
@@ -16032,7 +16056,16 @@
   "e05df18a60c4310e": "Gemeinsame Richtlinie",
   "1a242d5421628927": "Steuert, ob Hintergrundarbeit laufen darf, nachdem ein abonniertes Intervall ausgelöst wurde.",
   "77fdf9a4e5c0285d": "Status der Remote-Branches im Hintergrund aktualisieren.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "Sekunde", "other": "Sekunden" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Sekunde",
+        "other": "Sekunden"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall für Anbieterzustand",
   "bae66b38e31db722": "Verfügbarkeit, Versionen und Anmeldestatus der Anbieter aktualisieren. Aktualisierungen des Modellkatalogs folgen den Update-Prüfungen der Anbieter.",
   "4105164e21ea3baf": "Energiemonitor des Hosts",
@@ -23556,16 +23589,32 @@
   "f2e105ed82b1ed6f": "Übersprungene Einträge werden geladen…",
   "6b499328e2821246": "Übersprungene Einträge laden",
   "dc19119f26c4343f": [
-    ["count", "plural", { "one": [["count"], " Versand"], "other": [["count"], " Versendungen"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Versand"],
+        "other": [["count"], " Versendungen"]
+      }
+    ]
   ],
   "cdb3531f9100308b": [
     [
       "count",
       "plural",
-      { "one": [["count"], " Schreibzugriff"], "other": [["count"], " Schreibzugriffe"] }
+      {
+        "one": [["count"], " Schreibzugriff"],
+        "other": [["count"], " Schreibzugriffe"]
+      }
     ]
   ],
-  "4fef33ceaaca8075": ["Antwort auf Ticket ", { "i": 1, "v": "v" }],
+  "4fef33ceaaca8075": [
+    "Antwort auf Ticket ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "2a3f87e464324584": "Antwort im Chat",
   "8dd1af28f77c440a": "Antwort",
   "9f2fc47988982e00": "Notizen für die freigebende Person",
@@ -23575,5 +23624,9 @@
   "d943400ad6c62785": "In der Seitenleiste anzeigen",
   "5402c30dbb16b80b": [["title"], " konnte nicht ausgeführt werden"],
   "c753b395e506abbe": [["title"], " gestartet"],
-  "5e86ed2338772555": "Routinen"
+  "5e86ed2338772555": "Routinen",
+  "82eb2a8351a75546": "Öffne T3 Code auf dem Hostcomputer, um die Verbindung herzustellen.",
+  "548bb85cccf76ef1": "Öffne T3 Code auf dem Hostcomputer, gehe zu Einstellungen > Verbindungen und erstelle einen Kopplungslink.",
+  "e3a8b08bfca6b12c": "Wenn du einen Kopplungscode hast, füge ihn oben ein.",
+  "b4b5aeef5161a301": "Öffne den Link auf diesem Gerät oder füge den Code oben ein."
 }

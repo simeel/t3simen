@@ -8412,7 +8412,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitação de alteração", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "solicitação de alteração",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8421,7 +8425,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitações de alteração", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "solicitações de alteração",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -9361,15 +9369,9 @@
   "5d1c75098c21a509": "Este link de pareamento tem um host de backend inválido.",
   "48b511289e51ad01": "Falta o host do backend ou o token neste link de pareamento.",
   "5c2718d4f7ef8bb4": "Falha na autenticação.",
-  "bc7a91e980bb3f7e": "Este ambiente exige uma credencial de pareamento confiável antes que o app possa se conectar.",
-  "04d7c7702163bd03": "Informe um token de pareamento para iniciar uma sessão com este ambiente.",
-  "e61e79836e5bca45": "Este ambiente aceita tanto pareamento gerenciado pelo desktop quanto tokens de pareamento de uso único.",
-  "55713c5bebdb24d3": "Este ambiente é gerenciado pelo desktop. Abra-o pelo app para desktop ou cole uma credencial de bootstrap se alguma tiver sido emitida explicitamente.",
-  "8ac3744ac74d19db": "Este ambiente aceita tokens de pareamento de uso único. Links de pareamento podem abrir esta página diretamente, ou você pode colar o token aqui.",
   "7cb779231e4f820f": "Pareando com este ambiente",
   "99858026f977832b": "Validando o link de pareamento e preparando sua sessão.",
   "fc03a0237e29235f": "Parear com este ambiente",
-  "4135d4b702fde4fb": "Cole um token de uso único ou um segredo de pareamento",
   "e9e3ed9c04e0efe7": "Pareando...",
   "05327c6d878240e2": "Este token de pareamento de uso único já foi enviado. Solicite um novo link de pareamento.",
   "82a09ed05494de55": "Conectando a este backend.",
@@ -9383,7 +9385,6 @@
   "62c756d18cdfaa1a": "Falha no pareamento",
   "d3d17822e1244e3f": "Adicionar este backend?",
   "a27785e04cae4305": "Pareando o backend",
-  "8049e9ba2e8b4867": "Token de pareamento",
   "4f7aa9206a014532": [
     "Host:",
     " ",
@@ -13626,7 +13627,17 @@
   "ec4bf0bce12d6b9c": "Vinculando...",
   "3e42814d5a07cf27": "Vincular",
   "2fa87a620c5db1e0": "Vincular pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " quer mesclar em ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " quer mesclar em ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Não foi possível salvar o acesso dos mantenedores",
   "0132728080519974": [
     "Falha ao copiar o link ",
@@ -15278,7 +15289,14 @@
   "90084d8fffa782d8": "Vinculado por você",
   "d7ed527e069220cf": "Criado a partir desta thread",
   "8f6d43742110dd63": "Vinculado pelo agente",
-  "a3d03da7c8b9912e": ["vinculado", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "vinculado",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Encontrado na pilha",
   "edd5611a96a67013": "Dispensado",
   "3d6039f3e56f6448": "Aguardando o estado do host",
@@ -15311,10 +15329,24 @@
   "5f029a6440de2840": "Itens vinculados indisponíveis",
   "f4c3f09d10b451b3": "O ambiente da thread não está disponível.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " vinculado"], "other": [["count"], " vinculados"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vinculado"],
+        "other": [["count"], " vinculados"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " aberto"], "other": [["count"], " abertos"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " aberto"],
+        "other": [["count"], " abertos"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Acompanhando: o agente é ativado quando as verificações terminam, alguém comenta ou o branch entra em conflito",
   "15a560968264b0ed": "Abrir",
@@ -15998,7 +16030,16 @@
   "e05df18a60c4310e": "Política compartilhada",
   "1a242d5421628927": "Controla se o trabalho em segundo plano pode rodar depois que um intervalo inscrito dispara.",
   "77fdf9a4e5c0285d": "Atualiza o status dos branches remotos em segundo plano.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "segundo", "other": "segundos" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "segundo",
+        "other": "segundos"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalo de saúde dos provedores",
   "bae66b38e31db722": "Atualiza a disponibilidade, as versões e o estado de autenticação dos provedores. As atualizações do catálogo de modelos seguem as verificações de atualização dos provedores.",
   "4105164e21ea3baf": "Monitor de energia do host",
@@ -23494,12 +23535,32 @@
   "f2e105ed82b1ed6f": "Carregando itens ignorados…",
   "6b499328e2821246": "Carregar itens ignorados",
   "dc19119f26c4343f": [
-    ["count", "plural", { "one": [["count"], " envio"], "other": [["count"], " envios"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " envio"],
+        "other": [["count"], " envios"]
+      }
+    ]
   ],
   "cdb3531f9100308b": [
-    ["count", "plural", { "one": [["count"], " gravação"], "other": [["count"], " gravações"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " gravação"],
+        "other": [["count"], " gravações"]
+      }
+    ]
   ],
-  "4fef33ceaaca8075": ["Resposta ao ticket ", { "i": 1, "v": "v" }],
+  "4fef33ceaaca8075": [
+    "Resposta ao ticket ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "2a3f87e464324584": "Resposta no chat",
   "8dd1af28f77c440a": "Resposta",
   "9f2fc47988982e00": "Notas para quem aprova",
@@ -23509,5 +23570,9 @@
   "d943400ad6c62785": "Mostrar na barra lateral",
   "5402c30dbb16b80b": ["Não foi possível executar ", ["title"]],
   "c753b395e506abbe": [["title"], " iniciado"],
-  "5e86ed2338772555": "Rotinas"
+  "5e86ed2338772555": "Rotinas",
+  "82eb2a8351a75546": "Abra o T3 Code no computador host para se conectar.",
+  "548bb85cccf76ef1": "No computador host, abra o T3 Code, acesse Configurações > Conexões e crie um link de pareamento.",
+  "e3a8b08bfca6b12c": "Se tiver um código de pareamento, cole-o acima.",
+  "b4b5aeef5161a301": "Abra o link neste dispositivo ou cole o código acima."
 }

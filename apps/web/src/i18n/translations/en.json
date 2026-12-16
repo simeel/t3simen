@@ -8241,7 +8241,11 @@
           [
             "term",
             "select",
-            { "cr": "change request", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "change request",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8250,7 +8254,11 @@
           [
             "term",
             "select",
-            { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "change requests",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -9178,15 +9186,9 @@
   "5d1c75098c21a509": "This pairing link has an invalid backend host.",
   "48b511289e51ad01": "This pairing link is missing its backend host or token.",
   "5c2718d4f7ef8bb4": "Authentication failed.",
-  "bc7a91e980bb3f7e": "This environment expects a trusted pairing credential before the app can connect.",
-  "04d7c7702163bd03": "Enter a pairing token to start a session with this environment.",
-  "e61e79836e5bca45": "Desktop-managed pairing and one-time pairing tokens are both accepted for this environment.",
-  "55713c5bebdb24d3": "This environment is desktop-managed. Open it from the desktop app or paste a bootstrap credential if one was issued explicitly.",
-  "8ac3744ac74d19db": "This environment accepts one-time pairing tokens. Pairing links can open this page directly, or you can paste the token here.",
   "7cb779231e4f820f": "Pairing with this environment",
   "99858026f977832b": "Validating the pairing link and preparing your session.",
   "fc03a0237e29235f": "Pair with this environment",
-  "4135d4b702fde4fb": "Paste a one-time token or pairing secret",
   "e9e3ed9c04e0efe7": "Pairing...",
   "05327c6d878240e2": "This one-time pairing token was already submitted. Request a new pairing link.",
   "82a09ed05494de55": "Connecting to this backend.",
@@ -9200,7 +9202,6 @@
   "62c756d18cdfaa1a": "Pairing failed",
   "d3d17822e1244e3f": "Add this backend?",
   "a27785e04cae4305": "Pairing backend",
-  "8049e9ba2e8b4867": "Pairing token",
   "4f7aa9206a014532": [
     "Host:",
     " ",
@@ -13377,7 +13378,17 @@
   "ec4bf0bce12d6b9c": "Linking...",
   "3e42814d5a07cf27": "Link",
   "2fa87a620c5db1e0": "Link pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " wants to merge into ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " wants to merge into ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Could not save maintainer access",
   "0132728080519974": [
     "Failed to copy ",
@@ -15050,7 +15061,14 @@
   "90084d8fffa782d8": "Linked by you",
   "d7ed527e069220cf": "Created from this thread",
   "8f6d43742110dd63": "Linked by the agent",
-  "a3d03da7c8b9912e": ["linked", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "linked",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Found in the stack",
   "edd5611a96a67013": "Dismissed",
   "3d6039f3e56f6448": "Waiting for host state",
@@ -15082,10 +15100,24 @@
   "5f029a6440de2840": "Linked items unavailable",
   "f4c3f09d10b451b3": "The thread's environment is not available.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " linked"], "other": [["count"], " linked"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " linked"],
+        "other": [["count"], " linked"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " open"], "other": [["count"], " open"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " open"],
+        "other": [["count"], " open"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Watching: the agent wakes when checks finish, someone comments, or the branch conflicts",
   "15a560968264b0ed": "Open",
@@ -15767,7 +15799,16 @@
   "e05df18a60c4310e": "Shared policy",
   "1a242d5421628927": "Controls whether background work may run after a subscribed interval fires.",
   "77fdf9a4e5c0285d": "Refresh remote branch status in the background.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "second", "other": "seconds" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "second",
+        "other": "seconds"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Provider health interval",
   "bae66b38e31db722": "Refresh provider availability, versions, and auth state. Model catalog updates follow Provider update checks.",
   "4105164e21ea3baf": "Host power monitor",
@@ -23181,12 +23222,32 @@
   "f2e105ed82b1ed6f": "Loading skipped items…",
   "6b499328e2821246": "Load skipped items",
   "dc19119f26c4343f": [
-    ["count", "plural", { "one": [["count"], " send"], "other": [["count"], " sends"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " send"],
+        "other": [["count"], " sends"]
+      }
+    ]
   ],
   "cdb3531f9100308b": [
-    ["count", "plural", { "one": [["count"], " write"], "other": [["count"], " writes"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " write"],
+        "other": [["count"], " writes"]
+      }
+    ]
   ],
-  "4fef33ceaaca8075": ["Reply to ticket ", { "i": 1, "v": "v" }],
+  "4fef33ceaaca8075": [
+    "Reply to ticket ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "2a3f87e464324584": "Reply in chat",
   "8dd1af28f77c440a": "Reply",
   "9f2fc47988982e00": "Notes for the approver",
@@ -23196,5 +23257,9 @@
   "d943400ad6c62785": "Show in sidebar",
   "5402c30dbb16b80b": ["Could not run ", ["title"]],
   "c753b395e506abbe": ["Started ", ["title"]],
-  "5e86ed2338772555": "Routines"
+  "5e86ed2338772555": "Routines",
+  "82eb2a8351a75546": "Open T3 Code on the host computer to connect.",
+  "548bb85cccf76ef1": "On the host computer, open T3 Code, go to Settings > Connections and create a pairing link.",
+  "e3a8b08bfca6b12c": "If you have a pairing code, paste it above.",
+  "b4b5aeef5161a301": "Open the link on this device or paste the code above."
 }

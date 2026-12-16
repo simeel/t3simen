@@ -98,7 +98,7 @@ export function PairingRouteSurface({
       <form className="mt-6 space-y-4" onSubmit={(event) => void handleSubmit(event)}>
         <div className="space-y-2">
           <label className="text-sm font-medium" htmlFor="pairing-token">
-            <T>Pairing token</T>
+            <T>Pairing code</T>
           </label>
           <Input
             id="pairing-token"
@@ -108,7 +108,7 @@ export function PairingRouteSurface({
             disabled={isSubmitting}
             nativeInput
             onChange={(event) => setCredential(event.currentTarget.value)}
-            placeholder={gt`Paste a one-time token or pairing secret`}
+            placeholder={gt`Pairing code`}
             spellCheck={false}
             value={credential}
           />
@@ -308,13 +308,16 @@ function describeAuthGate(
   bootstrapMethods: ReadonlyArray<string>,
   resolve: MessageResolver,
 ): string {
-  if (bootstrapMethods.includes("desktop-bootstrap")) {
-    return resolve(
-      msg("This environment expects a trusted pairing credential before the app can connect."),
-    );
-  }
-
-  return resolve(msg("Enter a pairing token to start a session with this environment."));
+  if (
+    bootstrapMethods.includes("desktop-bootstrap") &&
+    !bootstrapMethods.includes("one-time-token")
+  )
+    return resolve(msg("Open T3 Code on the host computer to connect."));
+  return resolve(
+    msg(
+      "On the host computer, open T3 Code, go to Settings > Connections and create a pairing link.",
+    ),
+  );
 }
 
 function describeSupportedMethods(
@@ -323,26 +326,8 @@ function describeSupportedMethods(
 ): string {
   if (
     bootstrapMethods.includes("desktop-bootstrap") &&
-    bootstrapMethods.includes("one-time-token")
-  ) {
-    return resolve(
-      msg(
-        "Desktop-managed pairing and one-time pairing tokens are both accepted for this environment.",
-      ),
-    );
-  }
-
-  if (bootstrapMethods.includes("desktop-bootstrap")) {
-    return resolve(
-      msg(
-        "This environment is desktop-managed. Open it from the desktop app or paste a bootstrap credential if one was issued explicitly.",
-      ),
-    );
-  }
-
-  return resolve(
-    msg(
-      "This environment accepts one-time pairing tokens. Pairing links can open this page directly, or you can paste the token here.",
-    ),
-  );
+    !bootstrapMethods.includes("one-time-token")
+  )
+    return resolve(msg("If you have a pairing code, paste it above."));
+  return resolve(msg("Open the link on this device or paste the code above."));
 }

@@ -8380,7 +8380,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitud de cambios", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "solicitud de cambios",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8389,7 +8393,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitudes de cambios", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "solicitudes de cambios",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -9321,15 +9329,9 @@
   "5d1c75098c21a509": "Este enlace de emparejamiento tiene un host de backend no válido.",
   "48b511289e51ad01": "A este enlace de emparejamiento le falta el host del backend o el token.",
   "5c2718d4f7ef8bb4": "Falló la autenticación.",
-  "bc7a91e980bb3f7e": "Este entorno espera una credencial de emparejamiento de confianza antes de que la app pueda conectarse.",
-  "04d7c7702163bd03": "Introduce un token de emparejamiento para iniciar una sesión con este entorno.",
-  "e61e79836e5bca45": "Este entorno acepta tanto el emparejamiento gestionado por el escritorio como los tokens de emparejamiento de un solo uso.",
-  "55713c5bebdb24d3": "Este entorno lo gestiona el escritorio. Ábrelo desde la app de escritorio o pega una credencial de arranque si se emitió una de forma explícita.",
-  "8ac3744ac74d19db": "Este entorno acepta tokens de emparejamiento de un solo uso. Los enlaces de emparejamiento pueden abrir esta página directamente, o puedes pegar aquí el token.",
   "7cb779231e4f820f": "Emparejando con este entorno",
   "99858026f977832b": "Validando el enlace de emparejamiento y preparando tu sesión.",
   "fc03a0237e29235f": "Emparejar con este entorno",
-  "4135d4b702fde4fb": "Pega un token de un solo uso o un secreto de emparejamiento",
   "e9e3ed9c04e0efe7": "Emparejando...",
   "05327c6d878240e2": "Este token de emparejamiento de un solo uso ya se envió. Solicita un enlace de emparejamiento nuevo.",
   "82a09ed05494de55": "Conectando con este backend.",
@@ -9343,7 +9345,6 @@
   "62c756d18cdfaa1a": "Falló el emparejamiento",
   "d3d17822e1244e3f": "¿Añadir este backend?",
   "a27785e04cae4305": "Backend de emparejamiento",
-  "8049e9ba2e8b4867": "Token de emparejamiento",
   "4f7aa9206a014532": [
     "Host:",
     " ",
@@ -13588,7 +13589,17 @@
   "ec4bf0bce12d6b9c": "Vinculando...",
   "3e42814d5a07cf27": "Vincular",
   "2fa87a620c5db1e0": "Vincular pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " quiere fusionar en ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " quiere fusionar en ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "No se pudo guardar el acceso de los mantenedores",
   "0132728080519974": [
     "No se pudo copiar el enlace de la ",
@@ -15238,7 +15249,14 @@
   "90084d8fffa782d8": "Vinculada por ti",
   "d7ed527e069220cf": "Creada desde este hilo",
   "8f6d43742110dd63": "Vinculada por el agente",
-  "a3d03da7c8b9912e": ["vinculada", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "vinculada",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Encontrada en la pila",
   "edd5611a96a67013": "Descartada",
   "3d6039f3e56f6448": "Esperando el estado del host",
@@ -15271,10 +15289,24 @@
   "5f029a6440de2840": "Elementos vinculados no disponibles",
   "f4c3f09d10b451b3": "El entorno del hilo no está disponible.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " vinculada"], "other": [["count"], " vinculadas"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vinculada"],
+        "other": [["count"], " vinculadas"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " abierta"], "other": [["count"], " abiertas"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " abierta"],
+        "other": [["count"], " abiertas"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Siguiendo: el agente se activa cuando terminan las comprobaciones, alguien comenta o la rama tiene conflictos",
   "15a560968264b0ed": "Abrir",
@@ -15958,7 +15990,16 @@
   "e05df18a60c4310e": "Política compartida",
   "1a242d5421628927": "Controla si el trabajo en segundo plano puede ejecutarse cuando vence un intervalo suscrito.",
   "77fdf9a4e5c0285d": "Actualiza en segundo plano el estado de las ramas remotas.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "segundo", "other": "segundos" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "segundo",
+        "other": "segundos"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalo de estado de los proveedores",
   "bae66b38e31db722": "Actualiza la disponibilidad, las versiones y el estado de autenticación de los proveedores. Las actualizaciones del catálogo de modelos siguen a las comprobaciones de actualización de proveedores.",
   "4105164e21ea3baf": "Monitor de energía del host",
@@ -23485,12 +23526,32 @@
   "f2e105ed82b1ed6f": "Cargando elementos omitidos…",
   "6b499328e2821246": "Cargar elementos omitidos",
   "dc19119f26c4343f": [
-    ["count", "plural", { "one": [["count"], " envío"], "other": [["count"], " envíos"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " envío"],
+        "other": [["count"], " envíos"]
+      }
+    ]
   ],
   "cdb3531f9100308b": [
-    ["count", "plural", { "one": [["count"], " escritura"], "other": [["count"], " escrituras"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " escritura"],
+        "other": [["count"], " escrituras"]
+      }
+    ]
   ],
-  "4fef33ceaaca8075": ["Respuesta al ticket ", { "i": 1, "v": "v" }],
+  "4fef33ceaaca8075": [
+    "Respuesta al ticket ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "2a3f87e464324584": "Respuesta en el chat",
   "8dd1af28f77c440a": "Respuesta",
   "9f2fc47988982e00": "Notas para quien aprueba",
@@ -23500,5 +23561,9 @@
   "d943400ad6c62785": "Mostrar en la barra lateral",
   "5402c30dbb16b80b": ["No se pudo ejecutar ", ["title"]],
   "c753b395e506abbe": ["Se inició ", ["title"]],
-  "5e86ed2338772555": "Rutinas"
+  "5e86ed2338772555": "Rutinas",
+  "82eb2a8351a75546": "Abre T3 Code en el equipo anfitrión para conectarte.",
+  "548bb85cccf76ef1": "En el equipo anfitrión, abre T3 Code, ve a Configuración > Conexiones y crea un enlace de vinculación.",
+  "e3a8b08bfca6b12c": "Si tienes un código de vinculación, pégalo arriba.",
+  "b4b5aeef5161a301": "Abre el enlace en este dispositivo o pega el código arriba."
 }
