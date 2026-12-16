@@ -23565,5 +23565,7 @@
   "82eb2a8351a75546": "Abre T3 Code en el equipo anfitrión para conectarte.",
   "548bb85cccf76ef1": "En el equipo anfitrión, abre T3 Code, ve a Configuración > Conexiones y crea un enlace de vinculación.",
   "e3a8b08bfca6b12c": "Si tienes un código de vinculación, pégalo arriba.",
-  "b4b5aeef5161a301": "Abre el enlace en este dispositivo o pega el código arriba."
+  "b4b5aeef5161a301": "Abre el enlace en este dispositivo o pega el código arriba.",
+  "6969ac87eb763c34": "El proveedor rechazó la solicitud. Revisa el modelo y los archivos adjuntos e inténtalo de nuevo.",
+  "6668829b5f5b4018": "Falló la solicitud al proveedor. Inténtalo de nuevo o elige otro modelo."
 }

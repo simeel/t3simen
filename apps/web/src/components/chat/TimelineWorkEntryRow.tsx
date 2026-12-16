@@ -535,8 +535,16 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
       >
         {!warning ? (
           <p className="ms-7.5 whitespace-pre-wrap break-words py-1 text-sm leading-relaxed text-foreground/80">
-            {item.failure.message}
+            {workEntry.detail ?? item.failure.message}
           </p>
+        ) : null}
+        {workEntry.rawProviderError ? (
+          <details className="ms-7.5 text-sm">
+            <summary className="cursor-pointer">{gt`Show details`}</summary>
+            <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-all text-xs">
+              {workEntry.rawProviderError}
+            </pre>
+          </details>
         ) : null}
         {verificationUrl !== undefined ? (
           <div className="ms-7.5 pb-1">

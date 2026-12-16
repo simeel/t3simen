@@ -25242,5 +25242,7 @@
   "82eb2a8351a75546": "Otwórz T3 Code na komputerze hosta, aby się połączyć.",
   "548bb85cccf76ef1": "Na komputerze hosta otwórz T3 Code, przejdź do Ustawienia > Połączenia i utwórz link do parowania.",
   "e3a8b08bfca6b12c": "Jeśli masz kod parowania, wklej go powyżej.",
-  "b4b5aeef5161a301": "Otwórz link na tym urządzeniu lub wklej kod powyżej."
+  "b4b5aeef5161a301": "Otwórz link na tym urządzeniu lub wklej kod powyżej.",
+  "6969ac87eb763c34": "Dostawca odrzucił żądanie. Sprawdź model i załączniki i spróbuj ponownie.",
+  "6668829b5f5b4018": "Żądanie do dostawcy nie powiodło się. Spróbuj ponownie lub wybierz inny model."
 }

@@ -23574,5 +23574,7 @@
   "82eb2a8351a75546": "Abra o T3 Code no computador host para se conectar.",
   "548bb85cccf76ef1": "No computador host, abra o T3 Code, acesse Configurações > Conexões e crie um link de pareamento.",
   "e3a8b08bfca6b12c": "Se tiver um código de pareamento, cole-o acima.",
-  "b4b5aeef5161a301": "Abra o link neste dispositivo ou cole o código acima."
+  "b4b5aeef5161a301": "Abra o link neste dispositivo ou cole o código acima.",
+  "6969ac87eb763c34": "O provedor recusou a solicitação. Confira o modelo e os anexos e tente novamente.",
+  "6668829b5f5b4018": "A solicitação ao provedor falhou. Tente novamente ou escolha outro modelo."
 }

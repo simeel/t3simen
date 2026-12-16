@@ -23673,5 +23673,7 @@
   "82eb2a8351a75546": "Ouvrez T3 Code sur l’ordinateur hôte pour vous connecter.",
   "548bb85cccf76ef1": "Sur l’ordinateur hôte, ouvrez T3 Code, allez dans Paramètres > Connexions et créez un lien d’appairage.",
   "e3a8b08bfca6b12c": "Si vous avez un code d’appairage, collez-le ci-dessus.",
-  "b4b5aeef5161a301": "Ouvrez le lien sur cet appareil ou collez le code ci-dessus."
+  "b4b5aeef5161a301": "Ouvrez le lien sur cet appareil ou collez le code ci-dessus.",
+  "6969ac87eb763c34": "Le fournisseur a refusé la demande. Vérifiez le modèle et les pièces jointes, puis réessayez.",
+  "6668829b5f5b4018": "La demande au fournisseur a échoué. Réessayez ou choisissez un autre modèle."
 }

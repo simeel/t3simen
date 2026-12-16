@@ -594,6 +594,24 @@ describe("V2 session presentation", () => {
       expect(errorEntry.entry.tone).toBe("info");
       expect(errorEntry.entry.toolLifecycleStatus).toBe("failed");
     }
+    const raw = JSON.stringify({ error: { message: "Bad Request", type: null }, status: 400 });
+    const [rejected] = deriveTimelineEntriesFromVisibleTurnItems({
+      visibleTurnItems: [
+        {
+          ...visibleTurnItems[5]!,
+          item: { ...errorItem, failure: { ...errorItem.failure, message: raw } },
+        },
+      ],
+      optimisticMessages: [],
+    });
+    expect(rejected).toMatchObject({
+      kind: "work",
+      entry: {
+        detail:
+          "The provider rejected the request. Check the model and attachments, then try again.",
+        rawProviderError: raw,
+      },
+    });
     const threadCreatedEntry = entries[6];
     expect(threadCreatedEntry?.kind).toBe("work");
     if (threadCreatedEntry?.kind === "work") {

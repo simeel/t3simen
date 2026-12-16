@@ -69,6 +69,7 @@ export type WorkLogToolLifecycleStatus =
   | "stopped";
 
 export interface WorkLogEntry {
+  readonly rawProviderError?: string;
   readonly questionAnswer?: import("@t3tools/contracts").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
@@ -355,17 +356,44 @@ function projectedWorkEntryTone(item: OrchestrationV2TurnItem): WorkLogEntry["to
   }
 }
 
+function providerFailureText(raw: string, resolve: MessageResolver) {
+  if (!raw.trimStart().startsWith("{")) return raw;
+  try {
+    const body: unknown = JSON.parse(raw);
+    if (!body || typeof body !== "object" || !("error" in body)) return raw;
+    const error = body.error;
+    const message =
+      typeof error === "object" && error !== null && "message" in error ? error.message : error;
+    if (("status" in body && Number(body.status) === 400) || message === "Bad Request") {
+      return resolve(
+        msg("The provider rejected the request. Check the model and attachments, then try again."),
+      );
+    }
+    const advice = resolve(
+      msg("The request to the provider failed. Try again or choose another model."),
+    );
+    return typeof message === "string" && message.trim() && !message.trimStart().startsWith("{")
+      ? message + " " + advice
+      : advice;
+  } catch {
+    return raw;
+  }
+}
+
 function providerErrorPresentation(
   item: Extract<OrchestrationV2TurnItem, { readonly type: "error" }>,
   resolve: MessageResolver = m,
-): { readonly label: string; readonly detail: string } {
+): { readonly label: string; readonly detail: string; readonly rawProviderError?: string } {
+  const detail = providerFailureText(item.failure.message, resolve);
+  const details = detail === item.failure.message ? {} : { rawProviderError: item.failure.message };
   if (item.retry === undefined) {
     return {
       label:
         item.failure.class === "usage_limit"
           ? resolve(msg("Usage limit reached"))
           : item.title?.trim() || resolve(msg("Provider error")),
-      detail: item.failure.message,
+      detail,
+      ...details,
     };
   }
   const progress =
@@ -417,7 +445,8 @@ function providerErrorPresentation(
       : "";
   return {
     label,
-    detail: `${item.failure.message}${retryDelay}`,
+    detail: `${detail}${retryDelay}`,
+    ...details,
   };
 }
 

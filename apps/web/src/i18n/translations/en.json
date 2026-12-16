@@ -23261,5 +23261,7 @@
   "82eb2a8351a75546": "Open T3 Code on the host computer to connect.",
   "548bb85cccf76ef1": "On the host computer, open T3 Code, go to Settings > Connections and create a pairing link.",
   "e3a8b08bfca6b12c": "If you have a pairing code, paste it above.",
-  "b4b5aeef5161a301": "Open the link on this device or paste the code above."
+  "b4b5aeef5161a301": "Open the link on this device or paste the code above.",
+  "6969ac87eb763c34": "The provider rejected the request. Check the model and attachments, then try again.",
+  "6668829b5f5b4018": "The request to the provider failed. Try again or choose another model."
 }
