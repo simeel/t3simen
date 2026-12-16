@@ -49,7 +49,11 @@ import * as KeyedLock from "@t3tools/shared/KeyedLock";
 import { AgentScope } from "@t3tools/shared/AgentScope";
 import { stripAppImageRuntimeEnv } from "@t3tools/shared/appImageRuntimeEnv";
 import * as HostProcess from "@t3tools/shared/HostProcess";
-import { SpawnExecutableResolution, mergePathEntries } from "@t3tools/shared/shell";
+import {
+  SpawnExecutableResolution,
+  type SpawnExecutableResolver,
+  mergePathEntries,
+} from "@t3tools/shared/shell";
 
 import { acpRegistryManagedBinaryDirectories } from "@t3tools/provider-acp-registry/server";
 import { getTerminalLabel } from "@t3tools/shared/terminalLabels";
@@ -883,6 +887,7 @@ const resolveShellCandidates = Effect.fn("terminal.resolveShellCandidates")(func
   platform: NodeJS.Platform,
   env: NodeJS.ProcessEnv,
   terminalShell: string | undefined,
+  resolveExecutable: SpawnExecutableResolver,
 ) {
   // This is an executable path, not a command line; spaces belong to the path.
   const configured = shellCandidateFromCommand(terminalShell?.trim() || null, platform);
@@ -892,6 +897,7 @@ const resolveShellCandidates = Effect.fn("terminal.resolveShellCandidates")(func
   );
 
   if (platform === "win32") {
+    const pwsh = yield* Effect.promise(async () => resolveExecutable("pwsh.exe", platform, env));
     return uniqueShellCandidates([
       configured,
       requested,
@@ -901,7 +907,7 @@ const resolveShellCandidates = Effect.fn("terminal.resolveShellCandidates")(func
       shellCandidateFromCommand(env.ComSpec ?? null, platform),
       shellCandidateFromCommand(windowsCmdPath(env), platform),
       shellCandidateFromCommand("cmd.exe", platform),
-    ]);
+    ]).filter((candidate) => pwsh !== undefined || candidate.shell.toLowerCase() !== "pwsh.exe");
   }
 
   return uniqueShellCandidates([
@@ -3504,6 +3510,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
               platform,
               baseEnv,
               session.runtimeEnv?.T3CODE_TERMINAL_SHELL ?? baseEnv.T3CODE_TERMINAL_SHELL,
+              resolveExecutable,
             ).pipe(
               Effect.provideService(FileSystem.FileSystem, fileSystem),
               withShellPreparationTimeout,
