@@ -1,3 +1,4 @@
+import { CommandAvailability } from "@t3tools/shared/shell";
 import { describe, expect, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -121,7 +122,10 @@ describe("GitHubRest", () => {
         (directory) =>
           Effect.promise(() => NodeFSP.rm(directory, { recursive: true, force: true })),
       );
-      const socketPath = NodePath.join(directory, "api.sock");
+      const socketPath =
+        (yield* HostProcess.Platform) === "win32"
+          ? NodePath.join("//./pipe/", NodePath.basename(directory))
+          : NodePath.join(directory, "api.sock");
       const requests: Array<{
         method: string | undefined;
         path: string | undefined;
@@ -206,12 +210,14 @@ describe("GitHubRest", () => {
             }),
         ),
         () =>
-          Effect.promise(
-            () =>
-              new Promise<void>((resolve, reject) =>
-                server.close((error) => (error ? reject(error) : resolve())),
+          !server.listening
+            ? Effect.void
+            : Effect.promise(
+                () =>
+                  new Promise<void>((resolve, reject) =>
+                    server.close((error) => (error ? reject(error) : resolve())),
+                  ),
               ),
-          ),
       );
       const directRequests: Array<string> = [];
       const fallback = Layer.succeed(
@@ -354,7 +360,12 @@ describe("GitHubRest", () => {
         expect(requests.at(-1)?.body).toContain("query PullRequestByNumber");
         expect(yield* instance.isRepositoryStarred!("github.com", "acme/web")).toBe(true);
         expect(requests.at(-1)?.path).toBe("/user/starred/acme/web");
-        yield* Effect.promise(() => NodeFSP.unlink(socketPath));
+        yield* Effect.promise(
+          () =>
+            new Promise<void>((resolve, reject) =>
+              server.close((error) => (error ? reject(error) : resolve())),
+            ),
+        );
         const error = yield* Effect.flip(
           rest.rest({ host: "github.com", operation: "user", path: "user" }),
         );
@@ -366,12 +377,13 @@ describe("GitHubRest", () => {
         expect(directRequests).toEqual([mediaUrl]);
       }).pipe(
         Effect.provide(layer.pipe(Layer.provideMerge(FeatureFlags.layerTest()))),
+        Effect.provideService(CommandAvailability, () => Effect.succeed(true)),
         Effect.provideService(HostProcess.Environment, {}),
       );
     }),
   );
 
-  it.effect.each(["", "unavailable"])(
+  it.effect.each(["", "unavailable", "missing"])(
     "keeps the existing HTTP client when gh's socket is %s",
     (config) => {
       const requests: Array<HttpClientRequest.HttpClientRequest> = [];
@@ -387,16 +399,18 @@ describe("GitHubRest", () => {
       const host = TestSourceControlHost.layer({
         process: {
           run: () =>
-            config === ""
-              ? Effect.succeed(TestSourceControlHost.processOutput("\n"))
-              : Effect.fail(
-                  new VcsProcessTimeoutError({
-                    operation: "GitHubHttpClient.config",
-                    command: "gh",
-                    cwd: "/",
-                    timeoutMs: 10_000,
-                  }),
-                ),
+            config === "missing"
+              ? Effect.die("unexpected gh spawn")
+              : config === ""
+                ? Effect.succeed(TestSourceControlHost.processOutput("\n"))
+                : Effect.fail(
+                    new VcsProcessTimeoutError({
+                      operation: "GitHubHttpClient.config",
+                      command: "gh",
+                      cwd: "/",
+                      timeoutMs: 10_000,
+                    }),
+                  ),
         },
       });
       return Effect.gen(function* () {
@@ -413,7 +427,18 @@ describe("GitHubRest", () => {
           headers: { authorization: "Bearer first" },
         });
       }).pipe(
-        Effect.provide(GitHubHttpClient.layer.pipe(Layer.provide(Layer.merge(host, fallback)))),
+        Effect.provide(
+          GitHubHttpClient.layer.pipe(
+            Layer.provide(
+              Layer.mergeAll(
+                host,
+                fallback,
+                NodeServices.layer,
+                Layer.succeed(CommandAvailability, () => Effect.succeed(config !== "missing")),
+              ),
+            ),
+          ),
+        ),
       );
     },
   );

@@ -1,3 +1,4 @@
+import { CommandAvailability } from "@t3tools/shared/shell";
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import * as SourceControlHost from "@t3tools/source-control-core/server/SourceControlHost";
 import * as HostProcess from "@t3tools/shared/HostProcess";
@@ -13,6 +14,8 @@ export const layer = Layer.effect(
   HttpClient.HttpClient,
   Effect.gen(function* () {
     const fallback = yield* HttpClient.HttpClient;
+    const available = yield* CommandAvailability;
+    if (!(yield* available("gh"))) return fallback;
     const host = yield* SourceControlHost.SourceControlHost;
     const cwd = yield* HostProcess.WorkingDirectory;
     const socketPath = yield* host.process
