@@ -1,3 +1,4 @@
+import * as TestClock from "effect/testing/TestClock";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it as effectIt } from "@effect/vitest";
 import * as HostProcess from "@t3tools/shared/HostProcess";
@@ -73,6 +74,40 @@ describe("claudeResetCreditsToContract", () => {
 });
 
 effectIt.layer(NodeServices.layer)("readClaudeResetCredits", (it) => {
+  it.effect("shares usage and keeps grants until Retry-After expires on 429", () =>
+    Effect.gen(function* () {
+      const { configDir } = yield* writeLogin;
+      let calls = 0;
+      const client = HttpClient.make((request) =>
+        Effect.sync(() =>
+          HttpClientResponse.fromWeb(
+            request,
+            ++calls === 1
+              ? Response.json({
+                  cedar_ember: { eligible: true, next_grant_id: "grant_a", grants: [grant({})] },
+                })
+              : Response.json({}, { status: 429, headers: { "retry-after": "120" } }),
+          ),
+        ),
+      );
+      const read = ClaudeResetCredits.readClaudeResetCredits(configDir, "2").pipe(
+        Effect.provideService(HostProcess.Platform, "linux"),
+        Effect.provideService(HttpClient.HttpClient, client),
+      );
+      const [first, second] = yield* Effect.all([read, read], { concurrency: "unbounded" });
+      expect(first?.availableCount).toBe(1);
+      expect(second).toEqual(first);
+      expect(calls).toBe(1);
+      yield* TestClock.adjust("61 seconds");
+      expect(yield* read).toEqual(first);
+      yield* TestClock.adjust("119 seconds");
+      expect(yield* read).toEqual(first);
+      expect(calls).toBe(2);
+      yield* TestClock.adjust("1 second");
+      yield* read;
+      expect(calls).toBe(3);
+    }),
+  );
   it.effect("reads the grants with the CLI's request", () =>
     Effect.gen(function* () {
       const { configDir } = yield* writeLogin;

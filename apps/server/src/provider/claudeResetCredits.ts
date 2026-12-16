@@ -1,3 +1,4 @@
+import * as Semaphore from "effect/Semaphore";
 import type {
   ProviderConsumeResetCreditOutcome,
   ServerProviderResetCreditOption,
@@ -207,25 +208,77 @@ const withClaudeHeaders = (token: string, version: string) =>
     "user-agent": `claude-cli/${version} (external, cli)`,
   });
 
+const usage = new Map<
+  string,
+  {
+    key: string;
+    lock: Semaphore.Semaphore;
+    next: number;
+    failures: number;
+    credits: ServerProviderResetCredits | undefined;
+  }
+>();
+
+function retryDelay(header: string | undefined, now: number, failures: number) {
+  if (header) {
+    const delay = /^\d+$/.test(header) ? Number(header) * 1000 : Date.parse(header) - now;
+    if (Number.isFinite(delay) && delay >= 0) return delay;
+  }
+  return Math.min(900_000, 30_000 * 2 ** failures);
+}
+
 export const readClaudeResetCredits = Effect.fn("readClaudeResetCredits")(
   function* (configDir: string, version: string) {
     const token = yield* readAccessToken(configDir);
-    if (!token) return undefined;
-    const client = yield* HttpClient.HttpClient;
-    const response = yield* client.execute(
-      HttpClientRequest.get(`${API_BASE}/api/oauth/usage`, {
-        urlParams: { cedar_ember: "1", skip_spend: "1" },
-      }).pipe(withClaudeHeaders(token, version)),
-    );
-    const body = yield* HttpClientResponse.schemaBodyJson(UsageResponse)(
-      yield* HttpClientResponse.filterStatusOk(response),
-    );
-    return claudeResetCreditsToContract(
-      body.cedar_ember,
-      DateTime.toEpochMillis(yield* DateTime.now),
+    if (!token) {
+      usage.delete(configDir);
+      return undefined;
+    }
+
+    const key = Buffer.from(
+      yield* Effect.promise(() => crypto.subtle.digest("SHA-256", new TextEncoder().encode(token))),
+    ).toString("hex");
+    let entry = usage.get(configDir);
+    if (entry?.key !== key) {
+      entry = { key, lock: Semaphore.makeUnsafe(1), next: 0, failures: 0, credits: undefined };
+      usage.set(configDir, entry);
+    }
+    const state = entry;
+    return yield* state.lock.withPermits(1)(
+      Effect.gen(function* () {
+        if (DateTime.toEpochMillis(yield* DateTime.now) < state.next) return state.credits;
+        let retryAfter: string | undefined;
+        const result = yield* Effect.gen(function* () {
+          const client = yield* HttpClient.HttpClient;
+          const response = yield* client.execute(
+            HttpClientRequest.get(`${API_BASE}/api/oauth/usage`, {
+              urlParams: { cedar_ember: "1", skip_spend: "1" },
+            }).pipe(withClaudeHeaders(token, version)),
+          );
+
+          if (response.status === 401 || response.status === 403) return undefined;
+          retryAfter = response.headers["retry-after"];
+          const body = yield* HttpClientResponse.schemaBodyJson(UsageResponse)(
+            yield* HttpClientResponse.filterStatusOk(response),
+          );
+          return claudeResetCreditsToContract(
+            body.cedar_ember,
+            DateTime.toEpochMillis(yield* DateTime.now),
+          );
+        }).pipe(Effect.timeout("10 seconds"), Effect.result);
+        const now = DateTime.toEpochMillis(yield* DateTime.now);
+        if (result._tag === "Success") {
+          state.credits = result.success;
+          state.failures = 0;
+          state.next = now + 60_000;
+        } else {
+          state.next = now + retryDelay(retryAfter, now, state.failures++);
+        }
+        return state.credits;
+      }),
     );
   },
-  Effect.timeout("10 seconds"),
+
   Effect.orElseSucceed(() => undefined),
 );
 
@@ -316,5 +369,6 @@ export const consumeClaudeResetCredit = Effect.fn("consumeClaudeResetCredit")(fu
   if (body.result === "unavailable") {
     return yield* new ClaudeResetCreditError({ reason: "unconfirmed" });
   }
+  usage.delete(input.configDir);
   return CLAIM_OUTCOMES[body.result];
 });
