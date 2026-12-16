@@ -1,3 +1,6 @@
+import * as HostProcess from "@t3tools/shared/HostProcess";
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- Node supports directory junctions without the Windows symlink privilege.
+import * as NodeFSP from "node:fs/promises";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import { WebSocket } from "@effect/platform-node/NodeWS";
@@ -5386,7 +5389,11 @@ it.effect("getWorktreeThreadIds finds a thread that stores a symlink alias of th
     const worktree = `${tmp}/feature`;
     const alias = `${tmp}/feature-alias`;
     yield* fileSystem.makeDirectory(worktree);
-    yield* fileSystem.symlink(worktree, alias);
+    if ((yield* HostProcess.Platform) === "win32") {
+      yield* Effect.promise(() => NodeFSP.symlink(worktree, alias, "junction"));
+    } else {
+      yield* fileSystem.symlink(worktree, alias);
+    }
     const aliasOwnerId = ThreadId.make("thread:worktree-alias-owner");
     yield* seedOmittableShellThread({
       id: aliasOwnerId,
