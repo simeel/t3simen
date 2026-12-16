@@ -1,3 +1,4 @@
+import { BlocSidebar } from "~/components/bloc/Controls";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { m } from "../i18n/messages";
@@ -3577,6 +3578,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   return (
     <SidebarFolderDrop>
       <SidebarChromeHeader isElectron={isElectron} />
+      <BlocSidebar />
       <SidebarContent
         ref={sidebarContentRef}
         className={cn(

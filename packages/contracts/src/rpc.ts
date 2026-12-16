@@ -13,6 +13,18 @@ import {
   AgentToolsListInput,
 } from "./agentTools.ts";
 import {
+  BlocCapabilities,
+  BlocChangesInput,
+  BlocContextSetInput,
+  BlocDecideInput,
+  BlocProposeInput,
+  BlocReadInput,
+  BlocReadResult,
+  BlocRequestError,
+  BlocThreadContext,
+  McpChange,
+} from "./bloc.ts";
+import {
   McpAppCallToolInput,
   McpAppCallToolResult,
   McpAppReadResourceInput,
@@ -549,6 +561,14 @@ export const WS_METHODS = {
   attachmentsCreateUploadUrl: "attachments.createUploadUrl",
   attachmentsDelete: "attachments.delete",
 
+  blocCapabilities: "bloc.capabilities",
+  blocRead: "bloc.read",
+  blocPropose: "bloc.propose",
+  blocDecide: "bloc.decide",
+  blocChanges: "bloc.changes",
+  blocSubscribeChanges: "bloc.subscribeChanges",
+  blocContexts: "bloc.contexts",
+  blocSetContext: "bloc.setContext",
   mcpAppsCallTool: "mcpApps.callTool",
   mcpAppsToolInfo: "mcpApps.toolInfo",
   mcpAppsReadResource: "mcpApps.readResource",
@@ -1946,6 +1966,50 @@ const WsAttachmentsDeleteRpc = Rpc.make(WS_METHODS.attachmentsDelete, {
   error: EnvironmentAuthorizationError,
 });
 
+const BlocRpcError = Schema.Union([BlocRequestError, EnvironmentAuthorizationError]);
+const WsBlocCapabilitiesRpc = Rpc.make(WS_METHODS.blocCapabilities, {
+  payload: Schema.Struct({ refresh: Schema.optionalKey(Schema.Boolean) }),
+  success: BlocCapabilities,
+  error: BlocRpcError,
+});
+const WsBlocReadRpc = Rpc.make(WS_METHODS.blocRead, {
+  payload: BlocReadInput,
+  success: BlocReadResult,
+  error: BlocRpcError,
+});
+const WsBlocProposeRpc = Rpc.make(WS_METHODS.blocPropose, {
+  payload: BlocProposeInput,
+  success: McpChange,
+  error: BlocRpcError,
+});
+const WsBlocDecideRpc = Rpc.make(WS_METHODS.blocDecide, {
+  payload: BlocDecideInput,
+  success: McpChange,
+  error: BlocRpcError,
+});
+const WsBlocChangesRpc = Rpc.make(WS_METHODS.blocChanges, {
+  payload: BlocChangesInput,
+  success: Schema.Array(McpChange),
+  error: BlocRpcError,
+});
+/** The changes still pending and the most recent ones, again after every change. */
+const WsBlocSubscribeChangesRpc = Rpc.make(WS_METHODS.blocSubscribeChanges, {
+  payload: Schema.Struct({}),
+  success: Schema.Array(McpChange),
+  error: BlocRpcError,
+  stream: true,
+});
+const WsBlocContextsRpc = Rpc.make(WS_METHODS.blocContexts, {
+  payload: Schema.Struct({}),
+  success: Schema.Array(BlocThreadContext),
+  error: BlocRpcError,
+});
+const WsBlocSetContextRpc = Rpc.make(WS_METHODS.blocSetContext, {
+  payload: BlocContextSetInput,
+  success: Schema.Array(BlocThreadContext),
+  error: BlocRpcError,
+});
+
 const WsMcpAppsCallToolRpc = Rpc.make(WS_METHODS.mcpAppsCallTool, {
   payload: McpAppCallToolInput,
   success: McpAppCallToolResult,
@@ -2892,6 +2956,14 @@ export const WsRpcGroup = RpcGroup.make(
   WsAssetsPersistChatAttachmentsRpc,
   WsAttachmentsCreateUploadUrlRpc,
   WsAttachmentsDeleteRpc,
+  WsBlocCapabilitiesRpc,
+  WsBlocReadRpc,
+  WsBlocProposeRpc,
+  WsBlocDecideRpc,
+  WsBlocChangesRpc,
+  WsBlocSubscribeChangesRpc,
+  WsBlocContextsRpc,
+  WsBlocSetContextRpc,
   WsMcpAppsCallToolRpc,
   WsMcpAppsToolInfoRpc,
   WsMcpAppsReadResourceRpc,

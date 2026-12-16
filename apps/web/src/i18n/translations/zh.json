@@ -21972,5 +21972,530 @@
   "e3a8b08bfca6b12c": "如果有配对码，请粘贴到上方。",
   "b4b5aeef5161a301": "在此设备上打开链接，或在上方粘贴配对码。",
   "6969ac87eb763c34": "提供商拒绝了请求。请检查模型和附件后重试。",
-  "6668829b5f5b4018": "向提供商发送请求失败。请重试或选择其他模型。"
+  "6668829b5f5b4018": "向提供商发送请求失败。请重试或选择其他模型。",
+  "94ac7d16f7d9720c": "Open Bloc inbox",
+  "4fa579916ec3bbc3": "Show Bloc customer context",
+  "2dec5c3bc000ffe7": "Review Bloc changes",
+  "b1dfbb12f3ed111c": "Bloc Workspace settings",
+  "cb55e8df99382676": ["site #", ["siteId"]],
+  "03fd7a180154fc5e": ["ticket #", ["ticketId"]],
+  "627857da64afb904": [
+    [
+      "renderer",
+      "select",
+      {
+        "create": "Create",
+        "delete": "Delete",
+        "menu": "Replace website menu",
+        "other": "Run tool",
+        "reply": "Reply to customer",
+        "status": "Change ticket status",
+        "text": "Change text"
+      }
+    ]
+  ],
+  "6031f53c98b07030": [
+    [
+      "status",
+      "select",
+      {
+        "awaiting": "Awaiting approval",
+        "completed": "Completed",
+        "executing": "Running",
+        "failed": "Failed",
+        "other": "Outcome unknown",
+        "proposed": "Proposed",
+        "rejected": "Rejected",
+        "stale": "Out of date"
+      }
+    ]
+  ],
+  "d60fabcce98693d5": "Show the change",
+  "16f8223bc31853c0": "Proposed change",
+  "1e67c6cd2a20bc46": "From the agent",
+  "c63ee88221f692e8": "From you",
+  "f3dfccda2a846d37": "Approve…",
+  "f91c0dd227b6e04e": "Approve and run",
+  "403592b763438d42": "Saved as a draft in the help center. Nothing is emailed until someone approves it there.",
+  "cdc17f265d5385f9": "Emails the customer when approved.",
+  "14a40a4334a7a06d": "Replaces the whole menu. Items left out of the proposal are removed.",
+  "346b67f58fa08ea6": "Deletes this. It may not be possible to undo.",
+  "2418e32afde270c2": "Collapse",
+  "d814e074cecf2769": "T3 saw this call after it ran. It could not be held, because this agent does not reach the server through T3.",
+  "4c379f2af3a4e82e": "Another customer than this thread's",
+  "e81fdbfd6960105b": [
+    "The thread is locked to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ", but this change targets ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    "."
+  ],
+  "a2a03ad5225939f0": "The target could not be tied to this thread's customer. Check that it is the right one before approving.",
+  "bd6028d489148038": "T3 lost track of this call while it ran. Check the target system before trying again; T3 does not retry.",
+  "bbb945b4dccb3fec": "The target changed after this preview. Check it again before deciding.",
+  "3d9a5f0a58c2fd27": "Open its thread",
+  "82fb8cabd02904a2": [
+    "Run this once for ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "?"
+  ],
+  "2a7cb0b1d201309e": "Run this on an unverified target?",
+  "9aa91aad731039ee": [
+    "The thread stays locked to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Only this change is let through."
+  ],
+  "a21651603231d7bf": "T3 could not tie the target to this thread's customer.",
+  "6fd4c6d8b3c40fae": "Approve once",
+  "090023e90f5f336c": "Which changes to show",
+  "21a392236b8f4581": "This thread",
+  "a50057f537bf9e6d": "This customer",
+  "a65ad03dda72be9a": "All",
+  "0817637f54e4d91b": "No changes yet",
+  "52fe5380528ed331": "Writes from the Workspace, and agent writes T3 can hold, show up here before they run.",
+  "2edb14e69ce6023b": "Protection",
+  "0dfb3109fe1a8344": "Not guarded",
+  "7bae7f7f55c3f17e": "Holds agent writes",
+  "a708d09ebd9d6ba3": "Workspace only",
+  "5f4f95bb0eb57c61": "Agent writes are held for approval on servers marked Holds agent writes. Writes from the Workspace are held on every guarded server.",
+  "32ef8aad8e1b519c": "No server holds agent writes, so T3 can only report them after they run. Writes from the Workspace are still held on guarded servers.",
+  "1d1f26ea6ef29f39": "Bloc context not saved",
+  "6c07850dc176c124": [
+    "Bloc Workspace · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " change waiting for approval"],
+        "other": [["count"], " changes waiting for approval"]
+      }
+    ]
+  ],
+  "557c43d0e34bcf12": "Bloc Workspace",
+  "322f8f44c1b6ceb4": "Toggle Bloc Workspace",
+  "4fa514f03ec41a1e": "Customer context is locked: writes to other customers are stopped.",
+  "4eb250f28829b213": "Customer context is attached but not locked.",
+  "e7dfc3ef3a0ec8d5": "No context · nothing is attached",
+  "59c1ccf3f736c2d5": "No Site ID: writes need approval each time",
+  "e0cc7aadaa9eaad2": ["Writes checked against #", ["siteId"]],
+  "c56f99b6934688be": "Not locked: calls naming another customer are not stopped",
+  "0a34069fb8776955": "Unlock: the agent may then act on other customers without a lock warning.",
+  "5fcb2822c58670ce": "Lock: T3 stops calls that name another customer before they run.",
+  "18d1e1a9ab5964e7": "Choose customer",
+  "a15a5a9d9a7fc0d2": "Enter the organization's name.",
+  "0319d6beb3eb8f90": "A Site ID is a whole number.",
+  "4bfd34fcd1fa22b4": "Show context sent to the agent",
+  "065a48b571943646": ["Sent with Bloc context: ", ["customer"]],
+  "e7d555d4c00c953d": ["Sent with Bloc context: ", ["customer"], " · Site ", ["siteId"]],
+  "d8f2782bc7496426": [
+    "Sent with Bloc context: ",
+    ["customer"],
+    " · Site ",
+    ["siteId"],
+    " · Ticket ",
+    ["ticketId"]
+  ],
+  "3e3e40ee0cc207bd": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " change waiting for approval"],
+        "other": [["count"], " changes waiting for approval"]
+      }
+    ]
+  ],
+  "e24c6d20ac40dc2c": "Hide quiet customers",
+  "01b426dcdf60f619": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Show ", ["count"], " quiet customer"],
+        "other": ["Show ", ["count"], " quiet customers"]
+      }
+    ]
+  ],
+  "cbeb95512a9aff33": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " · locked"
+  ],
+  "6b4a5ee8cb6f8d7b": "Bloc",
+  "c92d0511c9ec33b8": [
+    "Site #",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "3056d15d4cfb8059": [
+    "Ticket #",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "814aeb3be245e800": "Locked",
+  "96368eb12c9dcdec": "Unlocked",
+  "279d401106bcafb9": "Manual · not verified",
+  "e883a5a37770fb3c": "Not verified",
+  "644ebf7674b30eb0": "Choose customer…",
+  "a919b007420d1bbb": "Recent customers",
+  "a5798190a16be5af": "Find customer in Bloc…",
+  "4f9cd2bcdb6b2155": "Enter customer manually…",
+  "65bb823bfdd870b0": "Unlock context for this thread",
+  "591fe5ce18014d52": "Lock context for this thread",
+  "29a6934ade28dcb5": "Unpin customer in sidebar",
+  "6a82423a5c1e51f6": "Pin customer in sidebar",
+  "65cd9a17198c6c30": "Open this customer's latest other thread",
+  "e12dfc2e77dfc4a3": "Remove customer from thread",
+  "3a6173217ed7a819": "Enter customer manually",
+  "918ea3a6fa74c611": "Typed values are marked as not verified. Use Find customer in Bloc to attach a customer the server has looked up.",
+  "d5f09c96dcea5770": "Organization name",
+  "01043422782c08f5": "Site ID (optional)",
+  "4e1453bdf96f4cdf": "Attach to thread",
+  "e398ffac9e373fe3": "Context",
+  "6744b9a4fcebe306": "Sent with each new message",
+  "bfbedcccc3a6bceb": "Small on purpose. History, contacts and notes stay in the panel; the agent fetches them with tools when it needs them. Customer text is marked as data, never instructions.",
+  "17efdb596baa6091": "Bloc inbox",
+  "6dace1a882a5f970": [
+    "Bloc inbox · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "03a4203673140841": "Customers",
+  "ace3070cbeb32e31": "Show fewer",
+  "5324d936f2e4ed84": "Show all active customers",
+  "e45d55d0971cdc1f": "The customer needs a name.",
+  "b3b87fb870e58948": "Unpin",
+  "866b13c00de2b5db": "Pin to the top of the sidebar",
+  "ba1bc5a8f0d85865": "Customer",
+  "95f5f1f1d32e58e4": "Site ID",
+  "72c6b7436463f88a": "Website",
+  "6a57d05caa11f7b5": "Org. number",
+  "e94cd8ac5f867615": "Contact email",
+  "7b05ebf223e48427": "Load",
+  "05966229d8196623": "Add the site ID first",
+  "10dc06b86b40390b": "What should change in the menu",
+  "ba4c513e2f2801fe": "What should change, e.g. move Contact under About",
+  "752ddefea11becaf": "Menu items as JSON",
+  "faf6e863404b8cfe": "The menu is not valid JSON.",
+  "e2e1972df52e090d": "The menu must be a list of items.",
+  "527a3b688a923d61": [
+    "This card does not list site #",
+    ["site"],
+    ". Pick the card that owns the site, or remove the site ID first."
+  ],
+  "0c42e9d6fd9f354d": "Search Salgsadmin",
+  "05a613d972ef3cef": "Name, org number, domain or ID",
+  "09a212c049dda4e3": "No customer on this thread",
+  "bf10d32bc13c964f": "Find the customer's card or use an open ticket, so the agent knows who it works for and T3 can stop writes to anyone else.",
+  "eaa2c8c6d4316314": "Use the open ticket's customer",
+  "5cb0db587af492b5": "From Bloc",
+  "d17cf28f491c54e5": "Typed by hand",
+  "3c8f0b691e3cb75c": "These values came from a Bloc tool.",
+  "62cfa614eb55725d": "Typed values are not verified. Writes they point to need an extra confirmation.",
+  "51081d52d90e27ea": "Locked to this customer",
+  "2cec24b29df6b39c": "Not locked",
+  "9754b6ee86306028": "Detach",
+  "8c760e0070292be4": "Writes to other customers are not stopped while the thread is unlocked.",
+  "7bbfda681a6a0f4a": [
+    "Ticket ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " · ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "de6c80034f64b78b": "Notes for the agent",
+  "f510356291976f4f": "Undo",
+  "fc0d7c8f76362906": "Tickets from this contact",
+  "34012437701b98ef": "No tickets.",
+  "0be5b6f29c016616": "Customer card",
+  "85dce58cc95211df": "Show",
+  "46c9007c21e61dbe": "Not linked to a customer card.",
+  "d227bc6bd0fb7a30": "Website menu",
+  "0ba1f96ab6902cb2": "The site ID was typed by hand. Check that the site belongs to this customer.",
+  "787c944b457608b6": "Ask the agent",
+  "948fdf076d2d0a16": "The agent's proposal",
+  "2b45fd89dd3ebe4c": "Review and apply…",
+  "f69e88a0a1b984fa": "Edit as JSON",
+  "48ac7fec4cadabef": "Find card",
+  "4587131e2eea03e8": "The site has no customer card yet. Link it in Salgsadmin first.",
+  "d5278ea8dea06d2a": "No customer cards matched.",
+  "23a899df3d776ed6": "Link",
+  "9e05ee92475b547f": "Search tickets",
+  "0403eea938ba5e80": "Search tickets, senders or #ID",
+  "4224007a3d663e9c": "Search every ticket on the server, not only the loaded ones",
+  "8f3ed2e25acfa0d1": "The support server has no ticket search",
+  "b8567599537b0d0b": "Search all tickets",
+  "d6aea0c65ecc78f6": "All statuses",
+  "9d2f6279b9c6a099": "Tickets",
+  "371db896212995e8": "No subject",
+  "3b5c47a544990370": "All statuses",
+  "caea25b069a35fc3": "No matching tickets",
+  "7b19e28b1b456745": "No tickets",
+  "2bc8bd0913ad5a78": "Press Enter to search every ticket on the server.",
+  "1a34a08b51314dc9": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " tickets"
+  ],
+  "e1b801e74676146f": "Proposed menu",
+  "d1a62bdaac75fb30": "Current menu",
+  "786d210676aecb0e": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " added · ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " removed ·",
+    " ",
+    {
+      "i": 3,
+      "v": "v"
+    },
+    " renamed · ",
+    {
+      "i": 4,
+      "v": "v"
+    },
+    " moved"
+  ],
+  "9d2d2943f4007aa1": "Norwegian",
+  "640b9366afb96c33": "English",
+  "8997087b813570a4": "Swedish",
+  "65d5684a4ddaa034": "Danish",
+  "238362d3ca7c953c": "The support server has no reply tool",
+  "f10e38870a78df01": "Choose who replies are sent as in Settings",
+  "229135302a3c55a2": "Write a reply first",
+  "9253c02b2b794277": "Read the new messages first",
+  "3cafe4939c6e8207": "Confirm that you checked the AI draft first",
+  "3582cf81b0a13148": "A reply to this ticket is already waiting for approval",
+  "26f23b2d2daa231e": "AI draft, not sent",
+  "e8dd10730b385bb1": "Reply, not sent",
+  "c39ab869f0770cb8": "Shorter",
+  "0cfaf0cb68801f87": "More personal",
+  "2440ec058626e982": "Simpler",
+  "9a726dafca1759f6": "Reply",
+  "7cc78ec952cc53af": "Write a reply…",
+  "c56c6ecf438daf9d": "Work notes",
+  "d73a8154fa2e06ab": "What you checked, and what they should verify",
+  "c9a9ada193ebb60a": "Copy reply",
+  "58a43b100ba71082": "This device's storage is full, so the draft is not saved. Copy it somewhere safe.",
+  "5da626567ddf071d": "The agent wrote a draft. Using it replaces what is in the box.",
+  "882d22015b419dc2": "Use draft",
+  "f2b85e0b31f84119": "New messages arrived after you started this reply.",
+  "d4e2d78b110629cb": "I've read them",
+  "724c219f8278070e": "Draft with the agent",
+  "98ba3ff34c564b0e": "I checked the facts in this draft",
+  "9296fd4c72ce163f": "Notes for the person who approves (not sent)",
+  "c2d167991b4e24e6": "Approving saves a draft in the help center.",
+  "2e14460b4b7f8db5": "Approving emails the customer.",
+  "7db745a562a5df5a": "Review and send…",
+  "8d1feab5e726ccde": "Needs",
+  "a4626c31c169b3e2": "Tried",
+  "0d7f34d4191d7f5f": "Open",
+  "5f85373f9008743e": "Next",
+  "b0432e4a571ac392": "Summarize",
+  "463660c077472865": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "One new message since this summary",
+        "other": [["count"], " new messages since this summary"]
+      }
+    ]
+  ],
+  "04267399d964712f": "Copy ticket number",
+  "64d1dfb5a27d9ad1": "Unknown sender",
+  "971b39271f5c2c9f": "The help-center server has no search tool",
+  "20ee7c4a7dcc4fac": "Needs the sender's email and a search tool",
+  "bf18793cf8550bbc": "Search help articles",
+  "3c784a3f33b79ca3": "Internal note",
+  "cd27d8bf81f845b8": "Customer",
+  "a57f27b8e800369e": "Quoted text",
+  "c710ee112651e1dd": "Summary",
+  "2aeca24ba3810193": "The agent in this thread reads the ticket and sums it up. It runs as a chat turn.",
+  "4dc18775edc3454d": "Use in this thread",
+  "5f59a74a027493d8": "New thread for this ticket",
+  "b8c444f01a5c7237": [
+    "Set to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "…"
+  ],
+  "288a96699d936634": "Another thread already works on this ticket.",
+  "6a24596e79466025": "Open it",
+  "6b0492c654d763a8": "Investigate",
+  "9b80cdc337361485": "Find help articles",
+  "628d56f2a36e72e7": "Related tickets",
+  "d95c0ec500affcbd": "Hide",
+  "d1fde18e5438657f": "From the same sender",
+  "40fcd2a1f0b3a058": "No other tickets.",
+  "6e629f8d8ef031f9": [
+    "Conversation · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "616608a7e48ead39": "The server returned no message text for this ticket.",
+  "6fb785ef03e9359d": "Help articles",
+  "d05f56d2129e990b": "Search",
+  "dd77164865273b91": "No articles found.",
+  "4aefc81394835ff6": "Add link to reply",
+  "49ceaa53be1ba792": "The server returned another ticket than the one asked for.",
+  "27ae03809e796c0f": "Linked the card, but the thread could not join the customer's group.",
+  "be84fd39b2f7f1bd": "The ticket changed. Read the latest messages and review the draft again.",
+  "a09dcafde57ce173": "Inbox",
+  "5f1d23884b03cb94": "Ticket",
+  "2372ef079a1ee7ed": "Customer",
+  "f8ab9fbe84cc9132": "Changes",
+  "b447fb1c1aac3f0c": "Resize Bloc Workspace",
+  "014d6973099b6a5a": "Bloc settings",
+  "d0ad01b0ff7098f3": "Bloc Workspace sections",
+  "a315002a85cfc27b": "No support server chosen",
+  "9e30d77cbe9c037d": "Add the Bloc MCP server in Settings, then choose it for Support.",
+  "46dd1c4eaaa202a0": "Open settings",
+  "100ae635775a379a": [
+    "Sign in to ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "6880506064fad197": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " is not reachable"
+  ],
+  "51e4f20078269bde": "Close the ticket…",
+  "95fc16c7571d0aa6": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " earlier changes in Changes"
+  ],
+  "869aeb6c7c9c7be2": "Bloc Workspace",
+  "627416e1120f47f5": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " has no ticket tools T3 knows. It needs list_support_tickets and get_support_ticket, or list_tickets and get_ticket."
+  ],
+  "95a8f029c99291bc": "No ticket open",
+  "bcf01dd30c7f8ea6": "Choose a ticket in the inbox.",
+  "8caf0fbf9dcab606": "Open the inbox",
+  "3d62b10a93f4e24e": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " is working on it in the chat."
+  ],
+  "9827c80264b072df": "The agent is working on it in the chat.",
+  "f2f5f7fb72827bef": "The agent answered in the chat without a draft the Workspace can use.",
+  "7ddcb36bd2d6e2f1": "Tickets and inbox",
+  "36b685151cd86a02": "Reads the support queue and tickets, and holds replies for approval.",
+  "e80d246d3d1e0d8a": "Help center",
+  "94e5e7164eb404cf": "Help articles and categories.",
+  "2e478de6d8125dfc": "Customers",
+  "0db17b45397d1d24": "Customer cards and customer context.",
+  "40c542750df974ec": "Pages and menus on customer sites.",
+  "7cbb077c92b90863": "Members",
+  "ca84b6b0eeed35d1": "Members, groups and fees.",
+  "2123c54d1254c51a": "Developer cases",
+  "ecdcfc81e11a31d2": "Feedback reports sent on to developers.",
+  "145645a6113ebecd": "Bloc setting not saved",
+  "5b50f691ee7589c0": "Support inbox, customer context and change previews for Bloc's MCP servers.",
+  "c63ed5ca108ad670": "Enable Bloc Workspace",
+  "857a3a77159a8e58": "Adds the Bloc button to the chat toolbar and customers to the sidebar.",
+  "e826319c5d46d221": "An agent ID is a whole number.",
+  "4b600395ccdec9fc": "Connection",
+  "e7e2189ba248d59b": [
+    "Checked ",
+    ["time"],
+    ". Agents reach guarded servers through T3's MCP gateway."
+  ],
+  "90ce8ab6c4b07754": [
+    "Checked ",
+    ["time"],
+    ". No server is guarded, so T3 cannot hold agents' own writes."
+  ],
+  "e0debb17622f1309": "Checking the servers…",
+  "8a733188536e40e4": "No MCP servers in T3 yet",
+  "d2d5c2b5e11d4f81": "The Workspace uses T3's own MCP servers. Add the Bloc servers under MCP servers below, or add the ones your agents already use, then choose them here.",
+  "64e2226ae313b174": "Reply as agent",
+  "abc6e410ac51ef23": "The help-center agent ID replies are sent as. Look it up with list_agents; T3 never guesses it, and replies stay disabled until it is set.",
+  "2497bdefc05504a8": "Agent ID",
+  "f91fe39393bcdd38": "Change preview",
+  "babf15c893cc8499": "Writes to a guarded server wait for your approval in the chat. T3 can hold an agent's write only when the agent reaches the server through T3's MCP gateway; a server that is also in the agent's own config (such as ~/.claude.json or ~/.codex/config.toml) bypasses T3, so turn that copy off.",
+  "03f2a8b933cceb5f": ["Hold writes to ", ["server"], " for approval"],
+  "8d6531d3df27a5f8": "Lock customer by default",
+  "c5519a10f973a4eb": "New customer contexts start locked: calls that name another customer stop before they run.",
+  "22c0a77dccd4a4b8": "Refresh inbox",
+  "b64033e99f4d9fbd": "Only while the panel is open.",
+  "80e7f01aecfe51d1": "Customers in the sidebar",
+  "832be2c8085fd27e": "Lists threads with a Bloc customer above your projects, with changes waiting for approval. Saved on this device.",
+  "bc10661c34e566c4": "Keyboard shortcut",
+  "5131fecc5a6f9785": "None by default: Ctrl+Alt+B already toggles the right panel. Open the Workspace from the toolbar button or the command palette.",
+  "400d93b342093a19": "Keep history",
+  "7a30e3c4356c8ec9": "How long the server keeps change history and customer contexts. Secrets are masked before they are stored.",
+  "49eba44f1f5522ff": [
+    "Ready · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " tool"],
+        "other": [["count"], " tools"]
+      }
+    ]
+  ],
+  "3df972bea4a1e056": "Sign-in required",
+  "7e9756c206a36d27": "Local only",
+  "e7f1ee98e2d590d4": "Workspace actions require approval. Independent agent writes are not held on this server.",
+  "6395fdee1b00f234": "Guarded. Test the connection to see what T3 can hold.",
+  "c64bcb049bedf5b0": "Guarded. Workspace writes and agents' writes through the gateway wait for approval.",
+  "8c677db371e69f40": "Guarded for Workspace writes. Agents' own writes are only observed: route them through the MCP gateway to hold them.",
+  "23f60f47678798a8": "Manually",
+  "c97fef1e676b8e04": ["Every ", ["seconds"], " seconds"],
+  "c7e43bbfea0fd611": [["days"], " days"],
+  "d4ac73492d9e033e": "Not used",
+  "1a3297492ba7e7be": "MCP gateway in Labs"
 }

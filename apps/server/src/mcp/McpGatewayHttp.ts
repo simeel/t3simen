@@ -1,7 +1,6 @@
-// /mcp/up/<name>: a verbatim relay to the upstream a session was routed to (McpGateway).
-// Only the bytes pass through, never T3's schemas, so foreign payloads and SSE reach the agent
-// as the upstream sent them. The session's T3 bearer stops here; the upstream's own token is
-// added here and goes nowhere else.
+// /mcp/up/<name>: a verbatim relay to the upstream a session was routed to (McpGateway), so
+// foreign payloads and SSE reach the agent as sent. The T3 bearer stops here; the upstream's token
+// is added here and goes nowhere else. Writes to Bloc-guarded servers are held, never forwarded.
 import { mcpServerVariableRecord, type ThreadId } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
@@ -12,6 +11,7 @@ import {
   FetchHttpClient,
   HttpClient,
   HttpClientRequest,
+  HttpClientResponse,
   HttpRouter,
   HttpServerRequest,
   HttpServerResponse,
@@ -21,6 +21,7 @@ import { parseBearerToken } from "../auth/EnvironmentAuth.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import { requestUrl } from "../requestUrl.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import * as McpChangeGuard from "./McpChangeGuard.ts";
 import * as McpClientOAuth from "./McpClientOAuth.ts";
 import * as McpGateway from "./McpGateway.ts";
 import * as McpSessionRegistry from "./McpSessionRegistry.ts";
@@ -94,6 +95,7 @@ const makeHandler = Effect.gen(function* () {
   const oauth = yield* McpClientOAuth.McpClientOAuth;
   const projections = yield* ProjectionStore.ProjectionStoreV2;
   const client = yield* HttpClient.HttpClient;
+  const guard = yield* McpChangeGuard.McpChangeGuard;
 
   /**
    * Whether current settings still give the thread this server at the routed address. Routes are
@@ -183,18 +185,22 @@ const makeHandler = Effect.gen(function* () {
     }
     if (sessionId !== undefined) forwarded[SESSION_HEADER] = sessionId;
     // Header names are case-insensitive; the configured Authorization must not outlive the token.
-    const configured = Object.fromEntries(
-      Object.entries(mcpServerVariableRecord(upstream.transport.headers)).filter(
-        ([header]) => header.toLowerCase() !== "authorization",
-      ),
-    );
+    // A server relayed on its configured credential keeps every header as set.
+    const configured =
+      route.credential === "configured"
+        ? mcpServerVariableRecord(upstream.transport.headers)
+        : Object.fromEntries(
+            Object.entries(mcpServerVariableRecord(upstream.transport.headers)).filter(
+              ([header]) => header.toLowerCase() !== "authorization",
+            ),
+          );
     // Scoped to this request, so an agent that hangs up cancels the upstream call too.
     const http = HttpClient.withScope(client);
-    const send = (token: string) => {
+    const send = (token: string | undefined) => {
       let outgoing = HttpClientRequest.make(method)(upstream.transport.url).pipe(
         HttpClientRequest.setHeaders({ ...configured, ...forwarded }),
-        HttpClientRequest.bearerToken(token),
       );
+      if (token !== undefined) outgoing = HttpClientRequest.bearerToken(outgoing, token);
       if (body !== undefined) {
         outgoing = HttpClientRequest.bodyUint8Array(
           outgoing,
@@ -240,6 +246,64 @@ const makeHandler = Effect.gen(function* () {
         route.ended.pipe(Effect.as(undefined)),
       );
 
+    /** The upstream's answer as the agent gets it; a redirect is refused, never followed. */
+    const relay = Effect.fnUntraced(function* (response: HttpClientResponse.HttpClientResponse) {
+      if (response.status >= 300 && response.status < 400) {
+        yield* Effect.logWarning("mcp-gateway.refused", {
+          threadId: scope.thread.threadId,
+          server: name,
+          reason: "upstream_redirect",
+        });
+        return refuse(502, "mcp_upstream_redirect", `${name} answered with a redirect.`);
+      }
+      const issued = response.headers[SESSION_HEADER];
+      if (issued !== undefined && response.status < 300) route.claimSession(issued);
+      if (method === "DELETE" && sessionId !== undefined && response.status < 300) {
+        route.dropSession(sessionId);
+      }
+      const headers: Record<string, string> = {
+        // Event streams must reach the agent as they arrive, not after compression buffers them.
+        "cache-control": "no-store, no-transform",
+      };
+      for (const [header, value] of Object.entries(response.headers)) {
+        if (value !== undefined && isForwardedResponseHeader(header)) headers[header] = value;
+      }
+      return HttpServerResponse.stream(
+        // Revoking the credential or changing settings ends a stream already open.
+        response.stream.pipe(Stream.interruptWhen(route.ended)),
+        {
+          status: response.status,
+          headers,
+          ...(headers["content-type"] ? { contentType: headers["content-type"] } : {}),
+        },
+      );
+    });
+
+    if (body !== undefined) {
+      if (!(yield* authorized)) return revokedResponse;
+      const held = yield* guard.interceptAgentCall({
+        threadId: scope.thread.threadId,
+        server: name,
+        body,
+      });
+      if (Option.isSome(held)) {
+        yield* Effect.logInfo("mcp-gateway.held", {
+          threadId: scope.thread.threadId,
+          server: name,
+        });
+        return HttpServerResponse.jsonUnsafe(held.value, {
+          status: 200,
+          headers: { "cache-control": "no-store" },
+        });
+      }
+    }
+
+    if (route.credential === "configured") {
+      if (!(yield* authorized)) return revokedResponse;
+      const sent = yield* whileRouted(send(undefined));
+      if (sent === undefined) return revokedResponse;
+      return yield* relay(sent.value);
+    }
     const token = yield* whileRouted(oauth.accessToken(upstream));
     if (token === undefined) return revokedResponse;
     if (token.value === undefined) return yield* signInRequired;
@@ -259,36 +323,8 @@ const makeHandler = Effect.gen(function* () {
       response = retried.value;
       if (response.status === 401) return yield* signInRequired;
     }
-    if (response.status >= 300 && response.status < 400) {
-      yield* Effect.logWarning("mcp-gateway.refused", {
-        threadId: scope.thread.threadId,
-        server: name,
-        reason: "upstream_redirect",
-      });
-      return refuse(502, "mcp_upstream_redirect", `${name} answered with a redirect.`);
-    }
-    const issued = response.headers[SESSION_HEADER];
-    if (issued !== undefined && response.status < 300) route.claimSession(issued);
     if (response.status < 300) route.setSignInRequired(false);
-    if (method === "DELETE" && sessionId !== undefined && response.status < 300) {
-      route.dropSession(sessionId);
-    }
-    const headers: Record<string, string> = {
-      // Event streams must reach the agent as they arrive, not after compression buffers them.
-      "cache-control": "no-store, no-transform",
-    };
-    for (const [header, value] of Object.entries(response.headers)) {
-      if (value !== undefined && isForwardedResponseHeader(header)) headers[header] = value;
-    }
-    return HttpServerResponse.stream(
-      // Revoking the credential or changing settings ends a stream already open.
-      response.stream.pipe(Stream.interruptWhen(route.ended)),
-      {
-        status: response.status,
-        headers,
-        ...(headers["content-type"] ? { contentType: headers["content-type"] } : {}),
-      },
-    );
+    return yield* relay(response);
   }).pipe(
     Effect.catch((cause) =>
       Effect.logWarning("mcp-gateway.upstream-failed", {

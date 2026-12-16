@@ -1,3 +1,4 @@
+import { show as showBloc } from "./bloc/store";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
@@ -64,6 +65,7 @@ import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import {
   AppWindowIcon,
   ArrowLeftIcon,
+  BlocksIcon,
   BotIcon,
   BugIcon,
   ChartNoAxesColumnIcon,
@@ -74,6 +76,7 @@ import {
   FolderGit2Icon,
   FolderIcon,
   FolderPlusIcon,
+  InboxIcon,
   MessageSquareDashedIcon,
   LinkIcon,
   MessageSquareIcon,
@@ -2111,6 +2114,48 @@ function OpenCommandPaletteDialog(props: {
     });
   }
 
+  if (
+    environments.some(
+      (environment) => environment.serverConfig?.settings.blocWorkspace.enabled === true,
+    )
+  ) {
+    actionItems.push(
+      {
+        kind: "action",
+        value: "action:bloc-inbox",
+        searchTerms: ["bloc", "inbox", "support", "tickets", "workspace"],
+        title: gt`Open Bloc inbox`,
+        icon: <InboxIcon className={ITEM_ICON_CLASS} />,
+        run: async () => showBloc("Inbox"),
+      },
+      {
+        kind: "action",
+        value: "action:bloc-customer",
+        searchTerms: ["bloc", "customer", "context", "lock", "kunde"],
+        title: gt`Show Bloc customer context`,
+        icon: <BlocksIcon className={ITEM_ICON_CLASS} />,
+        run: async () => showBloc("Customer"),
+      },
+      {
+        kind: "action",
+        value: "action:bloc-changes",
+        searchTerms: ["bloc", "changes", "approval", "approve", "pending", "preview"],
+        title: gt`Review Bloc changes`,
+        icon: <BlocksIcon className={ITEM_ICON_CLASS} />,
+        run: async () => showBloc("Changes"),
+      },
+    );
+  }
+  actionItems.push({
+    kind: "action",
+    value: "action:bloc-settings",
+    searchTerms: ["bloc", "workspace", "support", "mcp", "settings"],
+    title: gt`Bloc Workspace settings`,
+    icon: <SettingsIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      await navigate({ to: "/settings/tools", hash: "bloc" });
+    },
+  });
   actionItems.push({
     kind: "action",
     value: "action:settings",

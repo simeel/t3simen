@@ -20,6 +20,7 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import { FetchHttpClient, HttpRouter } from "effect/http";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
@@ -28,6 +29,7 @@ import * as EventSink from "../orchestration-v2/EventSink.ts";
 import * as McpSignInNotices from "./McpSignInNotices.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import * as McpChangeGuard from "./McpChangeGuard.ts";
 import * as McpClientOAuth from "./McpClientOAuth.ts";
 import * as McpGateway from "./McpGateway.ts";
 import * as McpGatewayHttp from "./McpGatewayHttp.ts";
@@ -281,10 +283,20 @@ const shared = McpGateway.layer.pipe(
   Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, FetchHttpClient.layer)),
 );
 
+/** No server here is guarded, so every call passes through. */
+const unguarded = Layer.mock(McpChangeGuard.McpChangeGuard)({
+  interceptAgentCall: () => Effect.succeedNone,
+});
+
 /** The relay as settings currently configure it: these servers, and the Labs switch. */
 const handlerFor = (
   services: Context.Context<McpGateway.McpGateway | McpClientOAuth.McpClientOAuth>,
-  options: { readonly enabled: boolean; readonly servers: ReadonlyArray<ResolvedMcpServer> },
+  options: {
+    readonly enabled: boolean;
+    readonly servers: ReadonlyArray<ResolvedMcpServer>;
+    readonly guarded?: ReadonlyArray<string>;
+    readonly guard?: Layer.Layer<McpChangeGuard.McpChangeGuard>;
+  },
 ) =>
   Effect.acquireRelease(
     Effect.sync(() =>
@@ -293,12 +305,14 @@ const handlerFor = (
           Layer.provide(Layer.succeedContext(services)),
           Layer.provide(registry),
           Layer.provide(projections),
+          Layer.provide(options.guard ?? unguarded),
           Layer.provide(
             McpSignInNotices.layer.pipe(Layer.provide(Layer.mergeAll(projections, eventSink, ids))),
           ),
           Layer.provide(
             ServerSettings.ServerSettingsService.layerTest({
               mcpGatewayEnabled: options.enabled,
+              blocWorkspace: { enabled: true, guardedServers: [...(options.guarded ?? [])] },
               mcpServers: Object.fromEntries(
                 options.servers.map((server) => [
                   server.name,
@@ -747,4 +761,74 @@ it.live("asks for a sign-in when a routed grant is lost, and recovers without a 
     assert.strictEqual(recovered.status, 200);
     assert.isFalse(yield* gateway.signInRequired(threadA, "logs"));
   }).pipe(Effect.scoped),
+);
+
+it.live("relays a guarded server on its own headers with Labs off, and holds its writes", () =>
+  Effect.gen(function* () {
+    const { upstream, services, gateway } = yield* setup;
+    const team: ResolvedMcpServer = {
+      name: "team",
+      transport: {
+        type: "http",
+        url: `${upstream.base}/mcp`,
+        headers: [{ name: "Authorization", value: "Bearer team-key", sensitive: true }],
+      },
+    };
+    yield* gateway.setGuarded(new Set(["team"]));
+    const tools = yield* gateway.route({
+      enabled: false,
+      providerInstanceId: claude,
+      threadId: threadA,
+      credentialId: "credential-a",
+      endpoint: "http://127.0.0.1:3773/mcp",
+      authorizationHeader: "Bearer session-a",
+      tools: agentTools([team], []),
+    });
+    const routed = tools.servers[0]?.transport;
+    assert.strictEqual(
+      routed?.type === "http" ? routed.url : undefined,
+      "http://127.0.0.1:3773/mcp/up/team",
+    );
+    assert.notInclude(JSON.stringify(tools), "team-key");
+
+    const intercepted: Array<string> = [];
+    const guard = Layer.mock(McpChangeGuard.McpChangeGuard)({
+      interceptAgentCall: ({ body }) =>
+        Effect.sync(() => {
+          const message = JSON.parse(new TextDecoder().decode(body)) as {
+            id: number;
+            method: string;
+          };
+          if (message.method !== "tools/call") return Option.none();
+          intercepted.push(message.method);
+          return Option.some({ jsonrpc: "2.0", id: message.id, result: { content: [] } });
+        }),
+    });
+    const { handler } = yield* handlerFor(services, {
+      enabled: false,
+      servers: [team],
+      guarded: ["team"],
+      guard,
+    });
+    const opened = yield* call(handler, "/mcp/up/team", { bearer: "session-a" });
+    assert.strictEqual(opened.status, 200);
+    const hit = upstream.hits.at(-1);
+    // The configured credential goes upstream as set; the session's T3 bearer never does.
+    assert.strictEqual(hit?.headers.authorization, "Bearer team-key");
+
+    const before = upstream.hits.length;
+    const held = yield* call(handler, "/mcp/up/team", {
+      bearer: "session-a",
+      body: rpc("tools/call", 4, { name: "write_doc" }),
+      headers: { "mcp-session-id": "upstream-session" },
+    });
+    assert.strictEqual(held.status, 200);
+    assert.deepStrictEqual(yield* Effect.promise(() => held.json()), {
+      jsonrpc: "2.0",
+      id: 4,
+      result: { content: [] },
+    });
+    assert.strictEqual(upstream.hits.length, before);
+    assert.deepStrictEqual(intercepted, ["tools/call"]);
+  }),
 );

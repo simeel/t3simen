@@ -156,6 +156,7 @@ import * as ExternalLauncher from "./process/externalLauncher.ts";
 import * as ThreadManagementService from "./orchestration-v2/ThreadManagementService.ts";
 import * as ThreadViewers from "./orchestration-v2/ThreadViewers.ts";
 import * as CommandOutputHub from "./orchestration-v2/CommandOutputHub.ts";
+import * as BlocWorkspace from "./bloc/BlocWorkspace.ts";
 import * as McpAppRequests from "./mcpApps/McpAppRequests.ts";
 import * as McpSignIn from "./mcpApps/McpSignIn.ts";
 import * as ProviderSessionManager from "./orchestration-v2/ProviderSessionManager.ts";
@@ -2076,6 +2077,7 @@ export const layerWsRpc = (
 
       const providerSessionsV2 = yield* ProviderSessionManager.ProviderSessionManagerV2;
       const mcpAppRequests = yield* McpAppRequests.McpAppRequests;
+      const blocWorkspace = yield* BlocWorkspace.BlocWorkspace;
       const mcpSignIn = yield* McpSignIn.McpSignIn;
       const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
       const canManageProviders = currentSession.scopes.includes(AuthProvidersManageScope);
@@ -3536,6 +3538,14 @@ export const layerWsRpc = (
             }),
           };
         }),
+        [WS_METHODS.blocCapabilities]: (input) => blocWorkspace.capabilities(input),
+        [WS_METHODS.blocRead]: (input) => blocWorkspace.read(input),
+        [WS_METHODS.blocPropose]: (input) => blocWorkspace.propose(input),
+        [WS_METHODS.blocDecide]: (input) => blocWorkspace.decide(input),
+        [WS_METHODS.blocChanges]: (input) => blocWorkspace.changes(input),
+        [WS_METHODS.blocSubscribeChanges]: () => blocWorkspace.subscribeChanges,
+        [WS_METHODS.blocContexts]: () => blocWorkspace.contexts,
+        [WS_METHODS.blocSetContext]: (input) => blocWorkspace.setContext(input),
         [WS_METHODS.mcpAppsCallTool]: (input) => mcpAppRequests.callTool(input),
         [WS_METHODS.mcpAppsToolInfo]: (input) => mcpAppRequests.toolInfo(input),
         [WS_METHODS.mcpAppsUpdateModelContext]: (input) => mcpAppRequests.updateModelContext(input),

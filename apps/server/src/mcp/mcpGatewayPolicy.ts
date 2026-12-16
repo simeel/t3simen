@@ -99,6 +99,10 @@ const expandsTo = (configured: unknown, routed: unknown): boolean => {
   return configured === routed;
 };
 
+/** Whether the Bloc Workspace holds this server's writes, which routes it even with Labs off. */
+const blocGuards = (settings: ServerSettings, name: string): boolean =>
+  settings.blocWorkspace.enabled && settings.blocWorkspace.guardedServers.includes(name);
+
 /**
  * Whether current settings still give a thread this server, configured exactly as it was routed with. Routes and sign-ins are recorded when a session is
  * prepared; settings and the thread's switches may have changed since.
@@ -111,7 +115,9 @@ export const gatewayStillAllows = (
   } | null,
   upstream: McpGatewayUpstream,
 ): boolean => {
-  if (!settings.mcpGatewayEnabled || thread === null) return false;
+  if (!(settings.mcpGatewayEnabled || blocGuards(settings, upstream.name)) || thread === null) {
+    return false;
+  }
   const server = resolveAgentTools(settings, thread.projectId, thread.toolOverrides).servers.find(
     (candidate) => candidate.name === upstream.name,
   );

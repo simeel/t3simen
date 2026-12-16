@@ -8,6 +8,8 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
 export const MCP_APP_MODEL_CONTEXT_MAX_BYTES = 16 * 1024;
+/** Item ids of notes the server keeps for a thread itself, outside any app's turn item. */
+export const SERVER_NOTE_PREFIX = "server-note:";
 
 export class McpAppModelContextError extends Schema.TaggedError<McpAppModelContextError>()(
   "McpAppModelContextError",
@@ -147,11 +149,13 @@ export const layer = Layer.effect(
           context.updated_at AS "updatedAt"
         FROM mcp_app_model_context AS context
         CROSS JOIN boundary
-        JOIN orchestration_v2_projection_turn_items AS item
+        LEFT JOIN orchestration_v2_projection_turn_items AS item
           ON item.turn_item_id = context.item_id
         LEFT JOIN orchestration_v2_projection_runs AS run
           ON run.run_id = item.run_id
         WHERE context.thread_id = ${threadId}
+          -- Fork: notes the server writes itself (Bloc Workspace) belong to no app item.
+          AND (item.turn_item_id IS NOT NULL OR context.item_id LIKE ${`${SERVER_NOTE_PREFIX}%`})
           AND (
             run.status IS NULL
             OR run.status <> 'rolled_back'
@@ -160,6 +164,8 @@ export const layer = Layer.effect(
           AND (
             boundary.min_ordinal = 0
             OR (run.thread_id = context.thread_id AND run.ordinal >= boundary.min_ordinal)
+            -- Thread state the user sees, such as the Bloc customer, outlives /clear.
+            OR item.turn_item_id IS NULL
           )
         ORDER BY context.updated_at, context.item_id
       `.pipe(NodeSqliteClient.readOnly, Effect.mapError(fail));

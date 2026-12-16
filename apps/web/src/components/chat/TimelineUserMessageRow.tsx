@@ -1,3 +1,4 @@
+import { BlocMessageMark } from "../bloc/Controls";
 import { copySnapshot as copySnapshotToClipboard } from "./copySnapshot";
 import { InlineAudioPreview } from "../files/InlineAudioPreview";
 import { filePreviewKind } from "@t3tools/shared/filePreview";
@@ -1005,6 +1006,13 @@ function UserTimelineRow({
         >
           <T>Open thread</T>
         </InlineButton>
+      ) : null}
+      {ctx.threadRef ? (
+        <BlocMessageMark
+          env={ctx.threadRef.environmentId}
+          threadId={ctx.threadRef.threadId}
+          createdAt={row.message.createdAt}
+        />
       ) : null}
       <SharedTooltipTrigger
         render={<p className="text-muted-foreground text-xs tabular-nums" />}

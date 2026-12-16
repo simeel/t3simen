@@ -1,3 +1,5 @@
+import { BlocButton, ContextBar } from "~/components/bloc/Controls";
+import { BlocHost } from "./bloc/Workspace";
 import { m } from "../i18n/messages";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { useGT, useMessages, plural, part as gtPart } from "gt-react";
@@ -602,6 +604,7 @@ export default function ChatView(props: ChatViewProps) {
   const canOperateThread = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
   const canOperateTerminal = useEnvironmentScope(environmentId, AuthTerminalOperateScope);
   const draftId = routeKind === "draft" ? props.draftId : null;
+  const [blocHost, setBlocHost] = useState<HTMLDivElement | null>(null);
   const handleNewThread = useNewThreadHandler();
   const routeThreadRef = scopeThreadRef(environmentId, threadId);
   const routeThreadKey = scopedThreadKey(routeThreadRef);
@@ -4079,8 +4082,10 @@ export default function ChatView(props: ChatViewProps) {
                 : {})}
               {...(threadFindEnabled ? { onFindInThread: openThreadFindStable } : {})}
             />
+            <BlocButton />
           </header>
         )}
+        {!embedded && <ContextBar env={environmentId} id={activeThread.id} />}
 
         <div className="relative flex min-h-0 min-w-0 flex-1">
           <ThreadFindCanvas
@@ -4310,6 +4315,7 @@ export default function ChatView(props: ChatViewProps) {
                     }
                   >
                     <ChildThreadApprovals threadRef={activeThreadRef} />
+                    {!embedded && <div ref={setBlocHost} className="empty:hidden" />}
                     <div className="relative">
                       <ComposerSurface.Shell contextRow={showComposerContextStrip}>
                         <ComposerSurface.Host
@@ -4341,6 +4347,9 @@ export default function ChatView(props: ChatViewProps) {
                                 }
                               />
                             ) : null}
+                            {!embedded && (
+                              <ContextBar compact env={environmentId} id={activeThread.id} />
+                            )}
                             {!composerMounted ? null : (
                               <ChatComposer
                                 canOperateThread={canOperateThread}
@@ -4731,6 +4740,20 @@ export default function ChatView(props: ChatViewProps) {
         ) : null}
       </div>
 
+      {!embedded && (
+        <BlocHost
+          host={blocHost}
+          key={JSON.stringify([environmentId, activeThread.id])}
+          env={environmentId}
+          id={activeThread.id}
+          model={activeThread.modelSelection?.model ?? ""}
+          messages={serverProjection?.messages ?? []}
+          send={sendAppMessageStable}
+          create={async () =>
+            activeProjectRef ? (await handleNewThread(activeProjectRef))?.threadId : undefined
+          }
+        />
+      )}
       {rightPanelPresent && activeThreadRef && !embedded ? (
         <ChatRightPanel
           ref={rightPanelTabsRef}

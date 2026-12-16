@@ -126,6 +126,10 @@ import * as AgentMcpServers from "./mcp/AgentMcpServers.ts";
 import * as McpServerIcons from "./mcp/McpServerIcons.ts";
 import * as McpSignInNotices from "./mcp/McpSignInNotices.ts";
 import * as McpGatewayHttp from "./mcp/McpGatewayHttp.ts";
+import * as McpChangeGuard from "./mcp/McpChangeGuard.ts";
+import * as McpAppModelContext from "./mcpApps/McpAppModelContext.ts";
+import * as McpDirectClient from "./mcp/McpDirectClient.ts";
+import * as BlocWorkspace from "./bloc/BlocWorkspace.ts";
 import * as PreviewAutomationBroker from "./mcp/PreviewAutomationBroker.ts";
 import * as DeviceService from "./device/DeviceService.ts";
 import * as DeviceHubProxy from "./device/DeviceHubProxy.ts";
@@ -1437,6 +1441,17 @@ const layerMakeServer = Layer.unwrap(
 
     return layerServerApplication.pipe(
       Layer.provide(CloudLink.layer.pipe(Layer.provideMerge(ConnectReachability.layer))),
+      // The Workspace and the gateway's held writes share one change guard.
+      Layer.provideMerge(
+        BlocWorkspace.layer.pipe(
+          Layer.provideMerge(
+            McpChangeGuard.layer.pipe(
+              Layer.provideMerge(McpDirectClient.layer),
+              Layer.provide(McpAppModelContext.layer),
+            ),
+          ),
+        ),
+      ),
       Layer.provideMerge(layerRuntimeServices),
       // One gateway for the sessions that route through it and the /mcp/up route that serves them.
       Layer.provideMerge(
